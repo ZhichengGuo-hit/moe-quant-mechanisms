@@ -1,0 +1,823 @@
+{
+  "generated_at": "2026-11-24 07:54:27",
+  "experiment": "E-G8",
+  "stage": 1,
+  "protocol": "PROTOCOL.md section 3",
+  "model_dir": "E:\\CUDA11.8\\model\\inkling2",
+  "reference_tier": "Inkling-2-Mini-UD-Q2_K_XL.gguf",
+  "provenance": {
+    "repo": "unsloth/Inkling-2-Mini-GGUF",
+    "revision": "45fd08764f2b0bf16b03a5483a80e5c7aaec8772",
+    "layout": "Mainline_Support (inkling2_loop, upstream PR #32694+#32704 compatible)",
+    "files_are_lfs_pointers_named": "*.gguf_file on the hub; downloaded and stored locally as *.gguf",
+    "sha256_source": "HF LFS oid (equals sha256 of file bytes)",
+    "tiers": {
+      "UD-Q2_K_XL": {
+        "bytes": 9138716608,
+        "sha256": "b42841608ea380ddde5a3f1125081357128a3c71b80d006246de4e31292fc6c1"
+      },
+      "UD-Q4_K_XL": {
+        "bytes": 17629760736,
+        "sha256": "e64276656f072e9b2197a61723667cbdb71da66a716ffd966e572c21088f3cd3"
+      },
+      "UD-Q8_K_XL": {
+        "bytes": 22867452896,
+        "sha256": "2da51788d43a17e1f033bec420fa83ba9cb87ac1f0130dc9135a4d2ed2678b68"
+      }
+    }
+  },
+  "tiers": [
+    {
+      "file": "Inkling-2-Mini-UD-Q2_K_XL.gguf",
+      "bytes": 9138716608,
+      "gib": 8.511,
+      "gb": 9.139,
+      "tensor_count": 744,
+      "gguf_tensor_count_field": 744,
+      "arch": "inkling2_loop",
+      "name": "Inkling-2-Mini",
+      "size_label": "128x1.8B",
+      "file_type": 10,
+      "quantization_version": 2,
+      "meta_loop": {
+        "block_count": 24,
+        "loop_count": 3,
+        "loop_start": 6,
+        "loop_end": 18,
+        "gate_rank": 64,
+        "attn_res_block_size": 6,
+        "sliding_window": 1024,
+        "sliding_window_pattern": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "vocab_size": 201024,
+        "vocab_size_unpadded": 200058,
+        "expert_count": 128,
+        "expert_used_count": 8,
+        "expert_weights_scale": 8.0,
+        "rope_dimension_count": 0,
+        "relative_length": 16,
+        "relative_extent": 1024,
+        "shortconv_l_cache": 4,
+        "situ_beta": 4.0,
+        "situ_linear_beta": 25.0,
+        "final_logit_softcapping": 30.0
+      },
+      "type_histogram": {
+        "BF16": 32,
+        "F32": 518,
+        "IQ1_S": 6,
+        "IQ2_S": 11,
+        "IQ2_XS": 2,
+        "IQ2_XXS": 5,
+        "IQ3_XXS": 3,
+        "IQ4_XS": 1,
+        "MXFP4": 1,
+        "NVFP4": 11,
+        "Q2_0": 12,
+        "Q4_K": 14,
+        "Q5_K": 16,
+        "Q6_K": 26,
+        "Q8_0": 86
+      },
+      "by_role": {
+        "attention": {
+          "tensor_count": 295,
+          "bytes": 585611520,
+          "gib": 0.545,
+          "mean_bpw": 7.2517
+        },
+        "embedding": {
+          "tensor_count": 2,
+          "bytes": 246062592,
+          "gib": 0.229,
+          "mean_bpw": 4.2501
+        },
+        "expert": {
+          "tensor_count": 136,
+          "bytes": 7916650496,
+          "gib": 7.373,
+          "mean_bpw": 2.5884
+        },
+        "head": {
+          "tensor_count": 3,
+          "bytes": 260545536,
+          "gib": 0.243,
+          "mean_bpw": 4.5003
+        },
+        "loop_ctrl": {
+          "tensor_count": 156,
+          "bytes": 113688576,
+          "gib": 0.106,
+          "mean_bpw": 32.0
+        },
+        "norm": {
+          "tensor_count": 48,
+          "bytes": 442368,
+          "gib": 0.0,
+          "mean_bpw": 32.0
+        },
+        "sconv": {
+          "tensor_count": 104,
+          "bytes": 3735552,
+          "gib": 0.003,
+          "mean_bpw": 24.32
+        }
+      },
+      "shared_expert": {
+        "tensor_count": 0,
+        "tensor_names": [],
+        "note": "Structural fact: model has no shared expert. Empty means absent, not zero-bit."
+      },
+      "expert_bpw": 2.5799,
+      "non_expert_bpw": 6.0158,
+      "expert_scale_coverage": {
+        "expert_weight_tensors": 72,
+        "expert_scale_tensors": 40,
+        "layers_with_scale": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ]
+      },
+      "loop": {
+        "physical_layers": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "loop_range_semantics": "metadata loop.start/loop.end is the half-open core [start, end) in llama-model-inkling2-loop.cpp",
+        "applied_passes": 3,
+        "cache_slots_total": 48,
+        "effective_layer_applications": 48,
+        "gate_rank": 64,
+        "tensor_count": 156,
+        "ctrl_tensors_per_layer": {
+          "6": 13,
+          "7": 13,
+          "8": 13,
+          "9": 13,
+          "10": 13,
+          "11": 13,
+          "12": 13,
+          "13": 13,
+          "14": 13,
+          "15": 13,
+          "16": 13,
+          "17": 13
+        },
+        "looped_layers_missing_ctrl": [],
+        "layer_type_signature_identical_across_looped": false,
+        "structural_fact": "Each looped physical layer stores one weight set applied n_passes times; its type tuple is shared across passes, so per-pass quant damage is not separable by tensor type. The physical looped layers themselves are NOT type-homogeneous under UD (per-layer budget differs)."
+      },
+      "layer_type_signatures": {
+        "0": "(('BF16', 1), ('F32', 14), ('IQ1_S', 1), ('Q2_0', 1), ('Q6_K', 2), ('Q8_0', 4))",
+        "1": "(('BF16', 1), ('F32', 15), ('IQ1_S', 1), ('Q2_0', 1), ('Q6_K', 1), ('Q8_0', 5))",
+        "2": "(('BF16', 1), ('F32', 15), ('IQ1_S', 1), ('Q2_0', 1), ('Q6_K', 2), ('Q8_0', 4))",
+        "3": "(('BF16', 1), ('F32', 15), ('IQ1_S', 1), ('Q2_0', 1), ('Q5_K', 1), ('Q6_K', 1), ('Q8_0', 4))",
+        "4": "(('BF16', 1), ('F32', 15), ('IQ1_S', 1), ('Q2_0', 1), ('Q6_K', 1), ('Q8_0', 5))",
+        "5": "(('BF16', 3), ('F32', 17), ('IQ2_XXS', 1), ('NVFP4', 1), ('Q6_K', 2), ('Q8_0', 4))",
+        "6": "(('BF16', 1), ('F32', 28), ('IQ1_S', 1), ('Q2_0', 1), ('Q8_0', 6))",
+        "7": "(('BF16', 1), ('F32', 28), ('IQ2_XXS', 1), ('NVFP4', 1), ('Q6_K', 1), ('Q8_0', 5))",
+        "8": "(('BF16', 1), ('F32', 28), ('IQ2_XS', 1), ('NVFP4', 1), ('Q8_0', 6))",
+        "9": "(('BF16', 1), ('F32', 28), ('IQ2_S', 1), ('NVFP4', 1), ('Q8_0', 6))",
+        "10": "(('BF16', 1), ('F32', 28), ('IQ2_XS', 1), ('NVFP4', 1), ('Q8_0', 6))",
+        "11": "(('BF16', 3), ('F32', 30), ('IQ2_S', 1), ('NVFP4', 1), ('Q8_0', 6))",
+        "12": "(('BF16', 1), ('F32', 28), ('IQ2_XXS', 1), ('Q2_0', 1), ('Q6_K', 1), ('Q8_0', 5))",
+        "13": "(('BF16', 1), ('F32', 28), ('IQ2_XXS', 1), ('Q2_0', 1), ('Q6_K', 1), ('Q8_0', 5))",
+        "14": "(('BF16', 1), ('F32', 28), ('IQ2_XXS', 1), ('Q2_0', 1), ('Q6_K', 2), ('Q8_0', 4))",
+        "15": "(('BF16', 1), ('F32', 28), ('IQ2_S', 1), ('NVFP4', 1), ('Q6_K', 3), ('Q8_0', 3))",
+        "16": "(('BF16', 1), ('F32', 28), ('IQ2_S', 1), ('NVFP4', 1), ('Q5_K', 1), ('Q6_K', 2), ('Q8_0', 3))",
+        "17": "(('BF16', 3), ('F32', 30), ('IQ2_S', 1), ('NVFP4', 1), ('Q6_K', 2), ('Q8_0', 4))",
+        "18": "(('BF16', 1), ('F32', 15), ('IQ2_S', 1), ('NVFP4', 1), ('Q4_K', 1), ('Q5_K', 2), ('Q6_K', 2), ('Q8_0', 1))",
+        "19": "(('BF16', 1), ('F32', 15), ('IQ2_S', 1), ('NVFP4', 1), ('Q4_K', 2), ('Q5_K', 2), ('Q6_K', 2))",
+        "20": "(('BF16', 1), ('F32', 13), ('IQ2_S', 1), ('IQ3_XXS', 1), ('MXFP4', 1), ('Q4_K', 2), ('Q5_K', 2), ('Q6_K', 1))",
+        "21": "(('BF16', 1), ('F32', 13), ('IQ2_S', 1), ('IQ3_XXS', 1), ('Q2_0', 1), ('Q4_K', 2), ('Q5_K', 3))",
+        "22": "(('BF16', 1), ('F32', 13), ('IQ2_S', 1), ('IQ3_XXS', 1), ('Q2_0', 1), ('Q4_K', 3), ('Q5_K', 2))",
+        "23": "(('BF16', 3), ('F32', 15), ('IQ2_S', 1), ('Q2_0', 1), ('Q4_K', 3), ('Q5_K', 3))"
+      },
+      "per_layer_types": {
+        "0": {
+          "BF16": 1,
+          "F32": 14,
+          "IQ1_S": 1,
+          "Q2_0": 1,
+          "Q6_K": 2,
+          "Q8_0": 4
+        },
+        "1": {
+          "BF16": 1,
+          "F32": 15,
+          "IQ1_S": 1,
+          "Q2_0": 1,
+          "Q6_K": 1,
+          "Q8_0": 5
+        },
+        "2": {
+          "BF16": 1,
+          "F32": 15,
+          "IQ1_S": 1,
+          "Q2_0": 1,
+          "Q6_K": 2,
+          "Q8_0": 4
+        },
+        "3": {
+          "BF16": 1,
+          "F32": 15,
+          "IQ1_S": 1,
+          "Q2_0": 1,
+          "Q5_K": 1,
+          "Q6_K": 1,
+          "Q8_0": 4
+        },
+        "4": {
+          "BF16": 1,
+          "F32": 15,
+          "IQ1_S": 1,
+          "Q2_0": 1,
+          "Q6_K": 1,
+          "Q8_0": 5
+        },
+        "5": {
+          "BF16": 3,
+          "F32": 17,
+          "IQ2_XXS": 1,
+          "NVFP4": 1,
+          "Q6_K": 2,
+          "Q8_0": 4
+        },
+        "6": {
+          "BF16": 1,
+          "F32": 28,
+          "IQ1_S": 1,
+          "Q2_0": 1,
+          "Q8_0": 6
+        },
+        "7": {
+          "BF16": 1,
+          "F32": 28,
+          "IQ2_XXS": 1,
+          "NVFP4": 1,
+          "Q6_K": 1,
+          "Q8_0": 5
+        },
+        "8": {
+          "BF16": 1,
+          "F32": 28,
+          "IQ2_XS": 1,
+          "NVFP4": 1,
+          "Q8_0": 6
+        },
+        "9": {
+          "BF16": 1,
+          "F32": 28,
+          "IQ2_S": 1,
+          "NVFP4": 1,
+          "Q8_0": 6
+        },
+        "10": {
+          "BF16": 1,
+          "F32": 28,
+          "IQ2_XS": 1,
+          "NVFP4": 1,
+          "Q8_0": 6
+        },
+        "11": {
+          "BF16": 3,
+          "F32": 30,
+          "IQ2_S": 1,
+          "NVFP4": 1,
+          "Q8_0": 6
+        },
+        "12": {
+          "BF16": 1,
+          "F32": 28,
+          "IQ2_XXS": 1,
+          "Q2_0": 1,
+          "Q6_K": 1,
+          "Q8_0": 5
+        },
+        "13": {
+          "BF16": 1,
+          "F32": 28,
+          "IQ2_XXS": 1,
+          "Q2_0": 1,
+          "Q6_K": 1,
+          "Q8_0": 5
+        },
+        "14": {
+          "BF16": 1,
+          "F32": 28,
+          "IQ2_XXS": 1,
+          "Q2_0": 1,
+          "Q6_K": 2,
+          "Q8_0": 4
+        },
+        "15": {
+          "BF16": 1,
+          "F32": 28,
+          "IQ2_S": 1,
+          "NVFP4": 1,
+          "Q6_K": 3,
+          "Q8_0": 3
+        },
+        "16": {
+          "BF16": 1,
+          "F32": 28,
+          "IQ2_S": 1,
+          "NVFP4": 1,
+          "Q5_K": 1,
+          "Q6_K": 2,
+          "Q8_0": 3
+        },
+        "17": {
+          "BF16": 3,
+          "F32": 30,
+          "IQ2_S": 1,
+          "NVFP4": 1,
+          "Q6_K": 2,
+          "Q8_0": 4
+        },
+        "18": {
+          "BF16": 1,
+          "F32": 15,
+          "IQ2_S": 1,
+          "NVFP4": 1,
+          "Q4_K": 1,
+          "Q5_K": 2,
+          "Q6_K": 2,
+          "Q8_0": 1
+        },
+        "19": {
+          "BF16": 1,
+          "F32": 15,
+          "IQ2_S": 1,
+          "NVFP4": 1,
+          "Q4_K": 2,
+          "Q5_K": 2,
+          "Q6_K": 2
+        },
+        "20": {
+          "BF16": 1,
+          "F32": 13,
+          "IQ2_S": 1,
+          "IQ3_XXS": 1,
+          "MXFP4": 1,
+          "Q4_K": 2,
+          "Q5_K": 2,
+          "Q6_K": 1
+        },
+        "21": {
+          "BF16": 1,
+          "F32": 13,
+          "IQ2_S": 1,
+          "IQ3_XXS": 1,
+          "Q2_0": 1,
+          "Q4_K": 2,
+          "Q5_K": 3
+        },
+        "22": {
+          "BF16": 1,
+          "F32": 13,
+          "IQ2_S": 1,
+          "IQ3_XXS": 1,
+          "Q2_0": 1,
+          "Q4_K": 3,
+          "Q5_K": 2
+        },
+        "23": {
+          "BF16": 3,
+          "F32": 15,
+          "IQ2_S": 1,
+          "Q2_0": 1,
+          "Q4_K": 3,
+          "Q5_K": 3
+        }
+      },
+      "imatrix": {
+        "present": true,
+        "file": "imatrix_clean.gguf",
+        "dataset": "imx_s0.conv.jsonl",
+        "entries_count": 392,
+        "chunks_count": 8238
+      },
+      "status": "audited",
+      "sha256": null
+    },
+    {
+      "file": "Inkling-2-Mini-UD-Q4_K_XL.gguf",
+      "bytes": 17629760736,
+      "gib": 16.419,
+      "gb": 17.63,
+      "tensor_count": 744,
+      "gguf_tensor_count_field": 744,
+      "arch": "inkling2_loop",
+      "name": "Inkling-2-Mini",
+      "size_label": "128x1.8B",
+      "file_type": 7,
+      "quantization_version": 2,
+      "meta_loop": {
+        "block_count": 24,
+        "loop_count": 3,
+        "loop_start": 6,
+        "loop_end": 18,
+        "gate_rank": 64,
+        "attn_res_block_size": 6,
+        "sliding_window": 1024,
+        "sliding_window_pattern": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "vocab_size": 201024,
+        "vocab_size_unpadded": 200058,
+        "expert_count": 128,
+        "expert_used_count": 8,
+        "expert_weights_scale": 8.0,
+        "rope_dimension_count": 0,
+        "relative_length": 16,
+        "relative_extent": 1024,
+        "shortconv_l_cache": 4,
+        "situ_beta": 4.0,
+        "situ_linear_beta": 25.0,
+        "final_logit_softcapping": 30.0
+      },
+      "type_histogram": {
+        "BF16": 32,
+        "F32": 518,
+        "NVFP4": 40,
+        "Q8_0": 154
+      },
+      "by_role": {
+        "attention": {
+          "tensor_count": 295,
+          "bytes": 689482752,
+          "gib": 0.642,
+          "mean_bpw": 8.538
+        },
+        "embedding": {
+          "tensor_count": 2,
+          "bytes": 492115968,
+          "gib": 0.458,
+          "mean_bpw": 8.5001
+        },
+        "expert": {
+          "tensor_count": 136,
+          "bytes": 15826190336,
+          "gib": 14.739,
+          "mean_bpw": 5.1744
+        },
+        "head": {
+          "tensor_count": 3,
+          "bytes": 492125184,
+          "gib": 0.458,
+          "mean_bpw": 8.5002
+        },
+        "loop_ctrl": {
+          "tensor_count": 156,
+          "bytes": 113688576,
+          "gib": 0.106,
+          "mean_bpw": 32.0
+        },
+        "norm": {
+          "tensor_count": 48,
+          "bytes": 442368,
+          "gib": 0.0,
+          "mean_bpw": 32.0
+        },
+        "sconv": {
+          "tensor_count": 104,
+          "bytes": 3735552,
+          "gib": 0.003,
+          "mean_bpw": 24.32
+        }
+      },
+      "shared_expert": {
+        "tensor_count": 0,
+        "tensor_names": [],
+        "note": "Structural fact: model has no shared expert. Empty means absent, not zero-bit."
+      },
+      "expert_bpw": 5.1667,
+      "non_expert_bpw": 8.9067,
+      "expert_scale_coverage": {
+        "expert_weight_tensors": 72,
+        "expert_scale_tensors": 40,
+        "layers_with_scale": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ]
+      },
+      "loop": {
+        "physical_layers": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "loop_range_semantics": "metadata loop.start/loop.end is the half-open core [start, end) in llama-model-inkling2-loop.cpp",
+        "applied_passes": 3,
+        "cache_slots_total": 48,
+        "effective_layer_applications": 48,
+        "gate_rank": 64,
+        "tensor_count": 156,
+        "ctrl_tensors_per_layer": {
+          "6": 13,
+          "7": 13,
+          "8": 13,
+          "9": 13,
+          "10": 13,
+          "11": 13,
+          "12": 13,
+          "13": 13,
+          "14": 13,
+          "15": 13,
+          "16": 13,
+          "17": 13
+        },
+        "looped_layers_missing_ctrl": [],
+        "layer_type_signature_identical_across_looped": false,
+        "structural_fact": "Each looped physical layer stores one weight set applied n_passes times; its type tuple is shared across passes, so per-pass quant damage is not separable by tensor type. The physical looped layers themselves are NOT type-homogeneous under UD (per-layer budget differs)."
+      },
+      "layer_type_signatures": {
+        "0": "(('BF16', 1), ('F32', 14), ('NVFP4', 2), ('Q8_0', 6))",
+        "1": "(('BF16', 1), ('F32', 15), ('NVFP4', 2), ('Q8_0', 6))",
+        "2": "(('BF16', 1), ('F32', 15), ('NVFP4', 2), ('Q8_0', 6))",
+        "3": "(('BF16', 1), ('F32', 15), ('NVFP4', 2), ('Q8_0', 6))",
+        "4": "(('BF16', 1), ('F32', 15), ('NVFP4', 2), ('Q8_0', 6))",
+        "5": "(('BF16', 3), ('F32', 17), ('NVFP4', 2), ('Q8_0', 6))",
+        "6": "(('BF16', 1), ('F32', 28), ('NVFP4', 2), ('Q8_0', 6))",
+        "7": "(('BF16', 1), ('F32', 28), ('NVFP4', 2), ('Q8_0', 6))",
+        "8": "(('BF16', 1), ('F32', 28), ('NVFP4', 2), ('Q8_0', 6))",
+        "9": "(('BF16', 1), ('F32', 28), ('NVFP4', 2), ('Q8_0', 6))",
+        "10": "(('BF16', 1), ('F32', 28), ('NVFP4', 2), ('Q8_0', 6))",
+        "11": "(('BF16', 3), ('F32', 30), ('NVFP4', 2), ('Q8_0', 6))",
+        "12": "(('BF16', 1), ('F32', 28), ('NVFP4', 2), ('Q8_0', 6))",
+        "13": "(('BF16', 1), ('F32', 28), ('NVFP4', 2), ('Q8_0', 6))",
+        "14": "(('BF16', 1), ('F32', 28), ('NVFP4', 2), ('Q8_0', 6))",
+        "15": "(('BF16', 1), ('F32', 28), ('NVFP4', 2), ('Q8_0', 6))",
+        "16": "(('BF16', 1), ('F32', 28), ('NVFP4', 2), ('Q8_0', 6))",
+        "17": "(('BF16', 3), ('F32', 30), ('NVFP4', 2), ('Q8_0', 6))",
+        "18": "(('BF16', 1), ('F32', 15), ('NVFP4', 2), ('Q8_0', 6))",
+        "19": "(('BF16', 1), ('F32', 15), ('NVFP4', 2), ('Q8_0', 6))",
+        "20": "(('BF16', 1), ('F32', 13), ('Q8_0', 8))",
+        "21": "(('BF16', 1), ('F32', 13), ('Q8_0', 8))",
+        "22": "(('BF16', 1), ('F32', 13), ('Q8_0', 8))",
+        "23": "(('BF16', 3), ('F32', 15), ('Q8_0', 8))"
+      },
+      "per_layer_types": {
+        "0": {
+          "BF16": 1,
+          "F32": 14,
+          "NVFP4": 2,
+          "Q8_0": 6
+        },
+        "1": {
+          "BF16": 1,
+          "F32": 15,
+          "NVFP4": 2,
+          "Q8_0": 6
+        },
+        "2": {
+          "BF16": 1,
+          "F32": 15,
+          "NVFP4": 2,
+          "Q8_0": 6
+        },
+        "3": {
+          "BF16": 1,
+          "F32": 15,
+          "NVFP4": 2,
+          "Q8_0": 6
+        },
+        "4": {
+          "BF16": 1,
+          "F32": 15,
+          "NVFP4": 2,
+          "Q8_0": 6
+        },
+        "5": {
+          "BF16": 3,
+          "F32": 17,
+          "NVFP4": 2,
+          "Q8_0": 6
+        },
+        "6": {
+          "BF16": 1,
+          "F32": 28,
+          "NVFP4": 2,
+          "Q8_0": 6
+        },
+        "7": {
+          "BF16": 1,
+          "F32": 28,
+          "NVFP4": 2,
+          "Q8_0": 6
+        },
+        "8": {
+          "BF16": 1,
+          "F32": 28,
+          "NVFP4": 2,
+          "Q8_0": 6
+        },
+        "9": {
+          "BF16": 1,
+          "F32": 28,
+          "NVFP4": 2,
+          "Q8_0": 6
+        },
+        "10": {
+          "BF16": 1,
+          "F32": 28,
+          "NVFP4": 2,
+          "Q8_0": 6
+        },
+        "11": {
+          "BF16": 3,
+          "F32": 30,
+          "NVFP4": 2,
+          "Q8_0": 6
+        },
+        "12": {
+          "BF16": 1,
+          "F32": 28,
+          "NVFP4": 2,
+          "Q8_0": 6
+        },
+        "13": {
+          "BF16": 1,
+          "F32": 28,
+          "NVFP4": 2,
+          "Q8_0": 6
+        },
+        "14": {
+          "BF16": 1,
+          "F32": 28,
+          "NVFP4": 2,
+          "Q8_0": 6
+        },
+        "15": {
+          "BF16": 1,
+          "F32": 28,
+          "NVFP4": 2,
+          "Q8_0": 6
+        },
+        "16": {
+          "BF16": 1,
+          "F32": 28,
+          "NVFP4": 2,
+          "Q8_0": 6
+        },
+        "17": {
+          "BF16": 3,
+          "F32": 30,
+          "NVFP4": 2,
+          "Q8_0": 6
+        },
+        "18": {
+          "BF16": 1,
+          "F32": 15,
+          "NVFP4": 2,
+          "Q8_0": 6
+        },
+        "19": {
+          "BF16": 1,
+          "F32": 15,
+          "NVFP4": 2,
+          "Q8_0": 6
+        },
+        "20": {
+          "BF16": 1,
+          "F32": 13,
+          "Q8_0": 8
+        },
+        "21": {
+          "BF16": 1,
+          "F32": 13,
+          "Q8_0": 8
+        },
+        "22": {
+          "BF16": 1,
+          "F32": 13,
+          "Q8_0": 8
+        },
+        "23": {
+          "BF16": 3,
+          "F32": 15,
+          "Q8_0": 8
+        }
+      },
+      "imatrix": {
+        "present": true,
+        "file": "imatrix_unsloth.gguf",
+        "dataset": "unsloth_calibration_Inkling-2-Mini.conv.jsonl",
+        "entries_count": 392,
+        "chunks_count": 892
+      },
+      "status": "audited",
+      "sha256": null
+    },
+    {
+      "file": "Inkling-2-Mini-UD-Q8_K_XL.gguf",
+      "bytes": 14328307779,
+      "status": "incomplete_or_placeholder",
+      "reason": "Tensor blk.22.ffn_gate_up_exps.weight data exceeds file size 14053359683",
+      "sha256": null
+    }
+  ]
+}

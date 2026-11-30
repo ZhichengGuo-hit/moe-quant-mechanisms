@@ -1,0 +1,253 @@
+{
+  "generated_at": "2026-11-29 20:41:51",
+  "experiment": "E-G8",
+  "stage": 4,
+  "bootstrap": {
+    "n": 1000,
+    "seed": 20261104,
+    "unit": "question",
+    "ci": "90%"
+  },
+  "statistics": {
+    "q_BH": "Benjamini-Hochberg FDR over all 9 cells (mcnemar_p family)",
+    "q_disc": "(b + c) / n, discordance rate",
+    "b": "A wrong, B right",
+    "c": "A right, B wrong"
+  },
+  "comparisons": [
+    {
+      "pair": "q2 vs q4",
+      "task": "gsm8k",
+      "n": 200,
+      "acc_a": 0.955,
+      "acc_b": 0.965,
+      "diff_pt": 1.0,
+      "ci90_pt": [
+        -0.5,
+        2.5
+      ],
+      "b": 3,
+      "c": 1,
+      "q_disc": 0.02,
+      "mcnemar_p": 0.625,
+      "mde_pt_80pct": 2.8,
+      "agreement_frac": 0.98,
+      "grid": {
+        "both_pass": 190,
+        "only_a": 1,
+        "only_b": 3,
+        "neither": 6,
+        "cell": "conflict"
+      },
+      "q_BH": 1.0
+    },
+    {
+      "pair": "q2 vs q4",
+      "task": "humaneval",
+      "n": 164,
+      "acc_a": 0.8963,
+      "acc_b": 0.9085,
+      "diff_pt": 1.22,
+      "ci90_pt": [
+        -1.22,
+        3.66
+      ],
+      "b": 4,
+      "c": 2,
+      "q_disc": 0.0366,
+      "mcnemar_p": 0.6875,
+      "mde_pt_80pct": 4.18,
+      "agreement_frac": 0.9634,
+      "grid": {
+        "both_pass": 145,
+        "only_a": 2,
+        "only_b": 4,
+        "neither": 13,
+        "cell": "conflict"
+      },
+      "q_BH": 1.0
+    },
+    {
+      "pair": "q2 vs q4",
+      "task": "gpqa",
+      "n": 100,
+      "acc_a": 0.46,
+      "acc_b": 0.54,
+      "diff_pt": 8.0,
+      "ci90_pt": [
+        1.0,
+        15.0
+      ],
+      "b": 15,
+      "c": 7,
+      "q_disc": 0.22,
+      "mcnemar_p": 0.133801,
+      "mde_pt_80pct": 13.14,
+      "agreement_frac": 0.78,
+      "grid": {
+        "both_pass": 39,
+        "only_a": 7,
+        "only_b": 15,
+        "neither": 39,
+        "cell": "conflict"
+      },
+      "q_BH": 0.4014
+    },
+    {
+      "pair": "q2 vs tcqc",
+      "task": "gsm8k",
+      "n": 200,
+      "acc_a": 0.955,
+      "acc_b": 0.985,
+      "diff_pt": 3.0,
+      "ci90_pt": [
+        1.0,
+        5.5
+      ],
+      "b": 6,
+      "c": 0,
+      "q_disc": 0.03,
+      "mcnemar_p": 0.03125,
+      "mde_pt_80pct": 3.43,
+      "agreement_frac": 0.97,
+      "grid": {
+        "both_pass": 191,
+        "only_a": 0,
+        "only_b": 6,
+        "neither": 3,
+        "cell": "pointwise"
+      },
+      "q_BH": 0.2812
+    },
+    {
+      "pair": "q2 vs tcqc",
+      "task": "humaneval",
+      "n": 164,
+      "acc_a": 0.8963,
+      "acc_b": 0.9024,
+      "diff_pt": 0.61,
+      "ci90_pt": [
+        -3.05,
+        4.27
+      ],
+      "b": 7,
+      "c": 6,
+      "q_disc": 0.0793,
+      "mcnemar_p": 1.0,
+      "mde_pt_80pct": 6.16,
+      "agreement_frac": 0.9207,
+      "grid": {
+        "both_pass": 141,
+        "only_a": 6,
+        "only_b": 7,
+        "neither": 10,
+        "cell": "conflict"
+      },
+      "q_BH": 1.0
+    },
+    {
+      "pair": "q2 vs tcqc",
+      "task": "gpqa",
+      "n": 100,
+      "acc_a": 0.46,
+      "acc_b": 0.47,
+      "diff_pt": 1.0,
+      "ci90_pt": [
+        -6.0,
+        9.0
+      ],
+      "b": 12,
+      "c": 11,
+      "q_disc": 0.23,
+      "mcnemar_p": 1.0,
+      "mde_pt_80pct": 13.44,
+      "agreement_frac": 0.77,
+      "grid": {
+        "both_pass": 35,
+        "only_a": 11,
+        "only_b": 12,
+        "neither": 42,
+        "cell": "conflict"
+      },
+      "q_BH": 1.0
+    },
+    {
+      "pair": "q4 vs tcqc",
+      "task": "gsm8k",
+      "n": 200,
+      "acc_a": 0.965,
+      "acc_b": 0.985,
+      "diff_pt": 2.0,
+      "ci90_pt": [
+        0.5,
+        4.0
+      ],
+      "b": 4,
+      "c": 0,
+      "q_disc": 0.02,
+      "mcnemar_p": 0.125,
+      "mde_pt_80pct": 2.8,
+      "agreement_frac": 0.98,
+      "grid": {
+        "both_pass": 193,
+        "only_a": 0,
+        "only_b": 4,
+        "neither": 3,
+        "cell": "pointwise"
+      },
+      "q_BH": 0.4014
+    },
+    {
+      "pair": "q4 vs tcqc",
+      "task": "humaneval",
+      "n": 164,
+      "acc_a": 0.9085,
+      "acc_b": 0.9024,
+      "diff_pt": -0.61,
+      "ci90_pt": [
+        -4.27,
+        3.05
+      ],
+      "b": 5,
+      "c": 6,
+      "q_disc": 0.0671,
+      "mcnemar_p": 1.0,
+      "mde_pt_80pct": 5.67,
+      "agreement_frac": 0.9329,
+      "grid": {
+        "both_pass": 143,
+        "only_a": 6,
+        "only_b": 5,
+        "neither": 10,
+        "cell": "conflict"
+      },
+      "q_BH": 1.0
+    },
+    {
+      "pair": "q4 vs tcqc",
+      "task": "gpqa",
+      "n": 100,
+      "acc_a": 0.54,
+      "acc_b": 0.47,
+      "diff_pt": -7.0,
+      "ci90_pt": [
+        -15.0,
+        1.0
+      ],
+      "b": 9,
+      "c": 16,
+      "q_disc": 0.25,
+      "mcnemar_p": 0.229523,
+      "mde_pt_80pct": 14.01,
+      "agreement_frac": 0.75,
+      "grid": {
+        "both_pass": 38,
+        "only_a": 16,
+        "only_b": 9,
+        "neither": 37,
+        "cell": "conflict"
+      },
+      "q_BH": 0.5164
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+
+=== watchdog 2026-11-26 18:04:17 restart arms=q4 tasks=gpqa:100 ===
+^C
+=== watchdog 2026-11-26 18:04:20 restart arms=q4 tasks=gpqa:100 ===
+[18:04:27] q4/gpqa: 45 items to run (port 18610)
+[18:36:51]   q4/gpqa 1/45 gpqa-115 pass=False acc=0.000 cap=4096 1122.99s
+[19:07:27]   q4/gpqa 2/45 gpqa-117 pass=False acc=0.000 cap=4096 1043.09s
+[19:14:18]   q4/gpqa 3/45 gpqa-119 pass=True acc=0.333 cap=2048 232.52s
+[21:33:03]   q4/gpqa 10/45 gpqa-131 pass=True acc=0.300 cap=4096 1128.62s
+[00:21:12]   q4/gpqa 20/45 gpqa-144 pass=True acc=0.400 cap=4096 398.64s
+[03:53:20]   q4/gpqa 30/45 gpqa-158 pass=False acc=0.500 cap=4096 784.06s
+[07:29:12]   q4/gpqa 40/45 gpqa-180 pass=False acc=0.500 cap=4096 1107.6s
+[09:20:42]   q4/gpqa 45/45 gpqa-196 pass=True acc=0.489 cap=4096 646.84s
+{
+  "q4": {
+    "gpqa": {
+      "n": 100,
+      "acc": 0.54,
+      "se": 0.0498,
+      "n_pass": 54,
+      "truncated_final": 59,
+      "truncated_items": [
+        "gpqa-001",
+        "gpqa-007",
+        "gpqa-008",
+        "gpqa-010",
+        "gpqa-013",
+        "gpqa-017",
+        "gpqa-018",
+        "gpqa-021",
+        "gpqa-027",
+        "gpqa-028",
+        "gpqa-029",
+        "gpqa-030",
+        "gpqa-033",
+        "gpqa-047",
+        "gpqa-053",
+        "gpqa-055",
+        "gpqa-057",
+        "gpqa-061",
+        "gpqa-063",
+        "gpqa-068",
+        "gpqa-078",
+        "gpqa-079",
+        "gpqa-080",
+        "gpqa-081",
+        "gpqa-089",
+        "gpqa-094",
+        "gpqa-097",
+        "gpqa-098",
+        "gpqa-099",
+        "gpqa-108",
+        "gpqa-115",
+        "gpqa-117",
+        "gpqa-120",
+        "gpqa-126",
+        "gpqa-128",
+        "gpqa-130",
+        "gpqa-131",
+        "gpqa-132",
+        "gpqa-136",
+        "gpqa-138",
+        "gpqa-140",
+        "gpqa-142",
+        "gpqa-147",
+        "gpqa-148",
+        "gpqa-149",
+        "gpqa-152",
+        "gpqa-157",
+        "gpqa-158",
+        "gpqa-159",
+        "gpqa-161",
+        "gpqa-162",
+        "gpqa-166",
+        "gpqa-168",
+        "gpqa-174",
+        "gpqa-176",
+        "gpqa-180",
+        "gpqa-182",
+        "gpqa-189",
+        "gpqa-192"
+      ],
+      "rerun_items": 81,
+      "mean_s": 629.0
+    }
+  }
+}

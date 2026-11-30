@@ -1,6 +1,6 @@
 # 代码清单
 
-生成时间：2026-11-19；扫描 `tcq_exp/`、`tcmoe/`、`reverse/`、`route_consistency/`、`nemotron_ext/`、`gptq_baseline/`（实验脚本与 TCQ 打包工具），排除 `_tmp` 调试脚本、数据/结果目录与 `erc/`（开源导出不含 ERC 内容）；`tcq_exp/moe_lib.py` 与 `tcmoe/moe_lib.py` 为同一份 vendored INT4 核心库（与脚本同目录，保证 `from moe_lib import ...` 开箱可用）；结果文件副本见 `results/`；`llamacpp/` 为对上游 llama.cpp 的本地改动（`git diff` patch + 未跟踪新文件副本，基线 commit 见行内说明）；说明取每个文件首段 docstring（缺失时取首个注释行）。
+生成时间：2026-11-30；扫描 `tcq_exp/`、`tcmoe/`、`e_g8/`、`reverse/`、`route_consistency/`、`nemotron_ext/`、`gptq_baseline/`（实验脚本与 TCQ 打包工具），排除 `_tmp` 调试脚本、数据/结果目录与 `erc/`（开源导出不含 ERC 内容）；`tcq_exp/moe_lib.py` 与 `tcmoe/moe_lib.py` 为同一份 vendored INT4 核心库；结果文件见 `results/`；`llamacpp/` 为对上游 llama.cpp 的本地改动（`git diff` patch + 未跟踪新文件副本，基线 commit 见行内说明）；说明取每个文件首段 docstring。
 
 | 文件 | 大小 KB | 说明 |
 |---|---|---|
@@ -117,8 +117,10 @@
 | `tcq_exp/smoke_speed.py` | 2.7 | 速度对比: GPU缓存prefill(默认) vs CPU批量直接INT4 prefill, 以及decode。 |
 | `tcq_exp/tcq_lib.py` | 11.3 | 任务条件化量化实验公共库: |
 | `tcmoe/moe_lib.py` | 44.0 | MoE 推训一体 INT4 核心库 (Qwen3.6-35B-A3B) |
-| `tcmoe/pack_tcmoe.py` | 17.3 | !/usr/bin/env python3 |
+| `tcmoe/pack_tcmoe.py` | 19.7 | 单文件多补丁容器打包器：`--arch` 选架构，支持 safetensors/GGUF 源、imatrix 码本拟合、routing-stats 选专家、`--copy-only`/`--skip-patches` |
 | `tcmoe/verify_bitwise.py` | 4.3 | !/usr/bin/env python3 |
+| `tcmoe/archs/__init__.py` | 0.0 | 架构注册表（包标记） |
+| `tcmoe/archs/inkling2.py` | 16.2 | Inkling-2-Mini (inkling2_loop) architecture descriptor and GGUF packer. |
 | `reverse/e_g1_eval.py` | 17.0 | E-G1 跨模型评测: gemma-4-26B-A4B (MoE) 三任务 (gsm8k / humaneval / gpqa)。 |
 | `reverse/pair_eval.py` | 4.5 | E-R1 配对统计: McNemar 精确 + 1000 次序列级 bootstrap (seed 20261104)。 |
 | `reverse/reverse_types.py` | 6.8 | !/usr/bin/env python |
@@ -130,6 +132,17 @@
 | `nemotron_ext/route/nr_run.py` | 2.5 | E-R2 Nemotron 臂采集：i1-Q3_K_M vs i1-Q6_K 的逐 token 路由。 |
 | `gptq_baseline/eval_gptq.py` | 4.2 | E-GPTQ 评测：GPTQ-3bit（HF 格式）在 GSM8K 200 + HumanEval 164 上。 |
 | `gptq_baseline/quantize_gptq.py` | 2.5 | E-GPTQ 量化脚本（在具备 gptqmodel 的环境运行）。 |
+| `e_g8/audit_tensor_types.py` | 13.5 | E-G8 stage 1: artifact audit (metadata + tensor type table, no weights). |
+| `e_g8/e1_sens.py` | 12.6 | E1 式单专家敏感度矩阵（GPQA 域），并与 top-64 补丁集合比较。 |
+| `e_g8/loop_pass_profile.py` | 6.1 | E-G8 stage 5.2: loop-pass error profile. |
+| `e_g8/paired_compare.py` | 5.3 | E-G8 stage 4: paired comparison (McNemar exact + paired bootstrap + MDE). |
+| `e_g8/route_drift.py` | 12.2 | E-G8 stage 5.1: routing drift under a sigmoid router (ref = UD-Q8_K_XL, quant = UD-Q2_K_XL). |
+| `e_g8/route_stats.py` | 3.5 | E-G8 stage 3 helper: routing-quality ranking for the expert patches. |
+| `e_g8/run_battery.py` | 17.8 | E-G8 stage 2/4 launcher: GSM8K-200 / HumanEval-164 / GPQA-100. |
+| `e_g8/tcqc_bounds.py` | 4.0 | E-G8: freeze TCQ-C artifact facts — exact file bytes, SHA256, active bound sets. |
+| `e_g8/validate_release.py` | 7.2 | E-G8 stage 8: pre-registered release validations (PROTOCOL.md section 8). |
+| `e_g8/verify_tcqc.py` | 6.5 | E-G8 stage 3: container integrity / bit-exact round-trip check for the TCQ-C gguf. |
+| `e_g8/watch_battery.py` | 9.7 | E-G8 battery watchdog: inspect, self-heal, report. |
 | `llamacpp/llama.cpp-tcmoe.patch` | 163.4 | llama.cpp；基线 5047748；tcmoe 共享码本量化类型 + server 端 domain 路由 + tcmoe-verify 校验工具 + LLAMA_MOE_DUMP 路由导出（E-R2） |
 | `llamacpp/new-files/llama.cpp/src/llama-tcmoe.cpp` | 15.0 | 新增文件完整副本（patch 已含，此处便于直接查阅） |
 | `llamacpp/new-files/llama.cpp/src/llama-tcmoe.h` | 3.6 | 新增文件完整副本（patch 已含，此处便于直接查阅） |
@@ -138,3 +151,6 @@
 | `llamacpp/new-files/llama.cpp/examples/eval-callback/route-dump.cpp` | 8.6 | 新增文件完整副本（patch 已含，此处便于直接查阅） |
 | `llamacpp/llama-upstream.patch` | 16.5 | llama-upstream；基线 18ab62a；Clover dLLM（clover_moe）架构放行（E-G4 冒烟） + LLAMA_MOE_DUMP 路由导出（E-R2） |
 | `llamacpp/new-files/llama-upstream/examples/eval-callback/route-dump.cpp` | 8.6 | 新增文件完整副本（patch 已含，此处便于直接查阅） |
+| `llamacpp/inkling/00_tcmoe_full.patch` | 174.0 | llama-inkling 分支；基线 42fd370（含 PR #32694/#32704）；Inkling-2 的 TCMOE Q2NL 全量改动 |
+| `llamacpp/inkling/01_e_g8_incremental.patch` | 11.7 | E-G8 增量（已含于 00，单独保留以便审阅） |
+| `llamacpp/inkling/NOTES.md` | 2.1 | Inkling 分支构建与打补丁说明 |

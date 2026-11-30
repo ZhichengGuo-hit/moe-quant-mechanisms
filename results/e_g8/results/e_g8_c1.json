@@ -1,0 +1,46 @@
+{
+ "gate": "C1 (unpatched repack round-trip)",
+ "date": "2026-11-24",
+ "binaries": {
+  "reference_build": "llama-inkling/build-inkling (pre-change source, 42fd370 + TCMOE)",
+  "new_build": "llama-inkling/build-inkling2 (Step A/B source changes)"
+ },
+ "runs": [
+  {
+   "id": "q4_old",
+   "model": "UD-Q4_K_XL",
+   "binary": "build-inkling",
+   "logits_sha256": "287376C15DB36BAE8E53EE13680A2563FDD8F915EEF6A1CC5984ED8AD447E9D7",
+   "bytes": 101633564,
+   "ppl": 9.2251
+  },
+  {
+   "id": "q4_new",
+   "model": "UD-Q4_K_XL",
+   "binary": "build-inkling2",
+   "logits_sha256": "287376C15DB36BAE8E53EE13680A2563FDD8F915EEF6A1CC5984ED8AD447E9D7",
+   "bytes": 101633564,
+   "ppl": 9.2251
+  },
+  {
+   "id": "q4_copy",
+   "model": "work/q4_copy.gguf (pack_tcmoe --copy-only)",
+   "binary": "build-inkling2",
+   "logits_sha256": "287376C15DB36BAE8E53EE13680A2563FDD8F915EEF6A1CC5984ED8AD447E9D7",
+   "bytes": 101633564,
+   "ppl": 9.2251
+  }
+ ],
+ "command": "llama-perplexity -m <model> -f smoke.txt -c 256 --chunks 2 -ngl 0 -t 4 --save-all-logits <out>",
+ "result": {
+  "max_abs_logit_delta": 0.0,
+  "bitwise_identical": true,
+  "criterion": "max|dlogit| <= 1e-3 vs reference",
+  "passed": true
+ },
+ "covers": [
+  "fused gate_up path unchanged by the Step B source edit",
+  "packer copy/metadata path lossless (744 tensors incl. NVFP4/BF16 + per-expert .scale)",
+  "new loader accepts both fused and separate expert layouts"
+ ]
+}

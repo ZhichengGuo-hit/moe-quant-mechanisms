@@ -25,19 +25,34 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 
-sys.path.insert(0, str(ROOT / "llama.cpp" / "gguf-py"))
 sys.path.insert(0, str(ROOT / "coserving"))
 sys.path.insert(0, str(ROOT / "tcq_exp"))
 
-from gguf import GGUFWriter, GGUFReader, GGMLQuantizationType, GGUFValueType  # noqa: E402
+# gguf-py comes from whichever llama tree is present; the tcmoe fork carries the
+# tcmoe_q2 / tcmoe_q2nl quant types, so prefer it when both exist
+for _cand in ("llama-inkling", "llama.cpp"):
+    for _base in (ROOT.parent.parent, ROOT.parent, ROOT):
+        _p = _base / _cand / "gguf-py"
+        if _p.is_dir():
+            sys.path.insert(0, str(_p))
+            break
+    else:
+        continue
+    break
 
-import torch  # noqa: E402
-from moe_lib import quantize_int4  # noqa: E402
+from gguf import GGUFWriter, GGUFReader, GGMLQuantizationType, GGUFValueType  # noqa: E402
 
 PROJECTIONS = ("gate", "up", "down")
 
 GGML_TYPE_Q4_K = 12
-DEFAULT_GGML_DLL = ROOT / "llama.cpp" / "build-tcmoe" / "bin" / "Release" / "ggml-base.dll"
+GGML_TYPE_Q4_0 = 2
+DEFAULT_GGML_DLL = next(
+    (p for p in (
+        ROOT.parent.parent / "llama-inkling" / "build-inkling2" / "bin" / "Release" / "ggml-base.dll",
+        ROOT.parent.parent / "llama-inkling" / "build-inkling"  / "bin" / "Release" / "ggml-base.dll",
+        ROOT / "llama.cpp" / "build-tcmoe" / "bin" / "Release" / "ggml-base.dll",
+    ) if p.exists()),
+    ROOT / "llama.cpp" / "build-tcmoe" / "bin" / "Release" / "ggml-base.dll")
 
 
 def parse_layers(spec, n_layers):
@@ -96,6 +111,9 @@ def to_q4_0_rows(mat):
     Quantization is moe_lib.quantize_int4 (group 128); the group scale is copied
     into each 32-value block and nibbles are reordered to the Q4_0 layout.
     """
+    import torch
+    from moe_lib import quantize_int4
+
     rows, cols = mat.shape
     assert cols % 128 == 0 and rows and cols
     packed, scale = quantize_int4(torch.from_numpy(np.ascontiguousarray(mat, dtype=np.float32)))
@@ -114,6 +132,18 @@ def to_q4_0_rows(mat):
     out["d"] = np.repeat(s.astype("<f2"), 4, axis=1)
     out["qs"] = qs
     return np.ascontiguousarray(out.view(np.uint8).reshape(rows, cols // 32 * 18))
+
+
+def to_q4_0_rows_ggml(mat, lib):
+    """[rows, cols] float32 -> Q4_0 container bytes through the native quantizer."""
+    rows, cols = mat.shape
+    assert cols % 32 == 0 and rows and cols
+    src = np.ascontiguousarray(mat, dtype=np.float32)
+    out = np.empty((rows, cols // 32 * 18), dtype=np.uint8)
+    n = lib.ggml_quantize_chunk(GGML_TYPE_Q4_0, src.ctypes.data_as(ctypes.POINTER(ctypes.c_float)),
+                                out.ctypes.data_as(ctypes.c_void_p), 0, rows, cols, None)
+    assert n == out.size, f"quantized {n} bytes, expected {out.size}"
+    return out
 
 
 def to_tcmoe_q2_rows(q_bytes, scale_fp16, rows, cols):
@@ -253,7 +283,23 @@ def main():
     ap.add_argument("--patch-type", default="q4_k", choices=("q4_0", "q4_k"),
                     help="q4_k rows go through the native Q4_K kernels, q4_0 keeps the old container")
     ap.add_argument("--ggml-dll", default=str(DEFAULT_GGML_DLL), help="ggml library that provides the Q4_K quantizer")
+    ap.add_argument("--source-format", default="safetensors", choices=("safetensors", "gguf"),
+                    help="where the reconstruction source weights come from")
+    ap.add_argument("--source", default=None, help="gguf source (e.g. UD-Q8_K_XL) for --source-format gguf")
+    ap.add_argument("--imatrix", default=None, help="imatrix gguf used to fit the 4-entry codebook")
+    ap.add_argument("--routing-stats", default=None, help="routing-quality json for the expert patch masks")
+    ap.add_argument("--topk", type=int, default=0, help="patched experts per layer (0: keep --frac/64)")
+    ap.add_argument("--fit-experts", default=None, help="comma list of experts sampled for the codebook fit")
+    ap.add_argument("--fit-row-stride", type=int, default=8, help="codebook fit: take every Nth row")
+    ap.add_argument("--skip-patches", action="store_true", help="write the 2-bit base without patch tensors")
+    ap.add_argument("--copy-only", action="store_true", help="copy the skeleton tensors/metadata without changes")
     args = ap.parse_args()
+
+    if args.arch == "inkling2":
+        sys.path.insert(0, str(HERE))
+        from archs import inkling2
+        inkling2.build(args)
+        return
 
     sm = json.load(open(args.sens, encoding="utf-8"))
     s = np.array(sm["s"], dtype=np.float64)

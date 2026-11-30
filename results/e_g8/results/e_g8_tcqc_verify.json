@@ -1,0 +1,264 @@
+{
+ "model": "E:\\CUDA11.8\\train\\inkling2\\work\\tcqc.gguf",
+ "source": "E:\\CUDA11.8\\model\\inkling2\\Inkling-2-Mini-UD-Q8_K_XL.gguf",
+ "layers_checked": [
+  0,
+  6,
+  12,
+  17,
+  23
+ ],
+ "n_tensors": 1016,
+ "types": {
+  "Q8_0": 146,
+  "F32": 478,
+  "BF16": 32,
+  "TCMOE_Q2NL": 72,
+  "I32": 72,
+  "Q4_K": 144,
+  "Q4_0": 72
+ },
+ "meta": {
+  "tcmoe.version": 1,
+  "tcmoe.base_mode": "tcmoe_q2nl",
+  "tcmoe.patch_type": "q4_k_rows",
+  "tcmoe.domains": [
+   "global",
+   "math",
+   "code"
+  ],
+  "tcmoe.default_domain": "global",
+  "tcmoe.n_layer": 48,
+  "tcmoe.n_expert": 128,
+  "tcmoe.cb": "<576 entries>"
+ },
+ "checks": [
+  {
+   "layer": 0,
+   "proj": "gate",
+   "expert": 0,
+   "kind": "base_bitexact",
+   "ok": true,
+   "max_abs_byte_diff": 0
+  },
+  {
+   "layer": 0,
+   "proj": "gate",
+   "expert": 2,
+   "kind": "patch_bitexact",
+   "ok": true
+  },
+  {
+   "layer": 0,
+   "proj": "up",
+   "expert": 0,
+   "kind": "base_bitexact",
+   "ok": true,
+   "max_abs_byte_diff": 0
+  },
+  {
+   "layer": 0,
+   "proj": "up",
+   "expert": 2,
+   "kind": "patch_bitexact",
+   "ok": true
+  },
+  {
+   "layer": 0,
+   "proj": "down",
+   "expert": 0,
+   "kind": "base_bitexact",
+   "ok": true,
+   "max_abs_byte_diff": 0
+  },
+  {
+   "layer": 0,
+   "proj": "down",
+   "expert": 2,
+   "kind": "patch_bitexact",
+   "ok": true
+  },
+  {
+   "layer": 6,
+   "proj": "gate",
+   "expert": 0,
+   "kind": "base_bitexact",
+   "ok": true,
+   "max_abs_byte_diff": 0
+  },
+  {
+   "layer": 6,
+   "proj": "gate",
+   "expert": 4,
+   "kind": "patch_bitexact",
+   "ok": true
+  },
+  {
+   "layer": 6,
+   "proj": "up",
+   "expert": 0,
+   "kind": "base_bitexact",
+   "ok": true,
+   "max_abs_byte_diff": 0
+  },
+  {
+   "layer": 6,
+   "proj": "up",
+   "expert": 4,
+   "kind": "patch_bitexact",
+   "ok": true
+  },
+  {
+   "layer": 6,
+   "proj": "down",
+   "expert": 0,
+   "kind": "base_bitexact",
+   "ok": true,
+   "max_abs_byte_diff": 0
+  },
+  {
+   "layer": 6,
+   "proj": "down",
+   "expert": 4,
+   "kind": "patch_bitexact",
+   "ok": true
+  },
+  {
+   "layer": 12,
+   "proj": "gate",
+   "expert": 0,
+   "kind": "base_bitexact",
+   "ok": true,
+   "max_abs_byte_diff": 0
+  },
+  {
+   "layer": 12,
+   "proj": "gate",
+   "expert": 0,
+   "kind": "patch_bitexact",
+   "ok": true
+  },
+  {
+   "layer": 12,
+   "proj": "up",
+   "expert": 0,
+   "kind": "base_bitexact",
+   "ok": true,
+   "max_abs_byte_diff": 0
+  },
+  {
+   "layer": 12,
+   "proj": "up",
+   "expert": 0,
+   "kind": "patch_bitexact",
+   "ok": true
+  },
+  {
+   "layer": 12,
+   "proj": "down",
+   "expert": 0,
+   "kind": "base_bitexact",
+   "ok": true,
+   "max_abs_byte_diff": 0
+  },
+  {
+   "layer": 12,
+   "proj": "down",
+   "expert": 0,
+   "kind": "patch_bitexact",
+   "ok": true
+  },
+  {
+   "layer": 17,
+   "proj": "gate",
+   "expert": 0,
+   "kind": "base_bitexact",
+   "ok": true,
+   "max_abs_byte_diff": 0
+  },
+  {
+   "layer": 17,
+   "proj": "gate",
+   "expert": 0,
+   "kind": "patch_bitexact",
+   "ok": true
+  },
+  {
+   "layer": 17,
+   "proj": "up",
+   "expert": 0,
+   "kind": "base_bitexact",
+   "ok": true,
+   "max_abs_byte_diff": 0
+  },
+  {
+   "layer": 17,
+   "proj": "up",
+   "expert": 0,
+   "kind": "patch_bitexact",
+   "ok": true
+  },
+  {
+   "layer": 17,
+   "proj": "down",
+   "expert": 0,
+   "kind": "base_bitexact",
+   "ok": true,
+   "max_abs_byte_diff": 0
+  },
+  {
+   "layer": 17,
+   "proj": "down",
+   "expert": 0,
+   "kind": "patch_bitexact",
+   "ok": true
+  },
+  {
+   "layer": 23,
+   "proj": "gate",
+   "expert": 0,
+   "kind": "base_bitexact",
+   "ok": true,
+   "max_abs_byte_diff": 0
+  },
+  {
+   "layer": 23,
+   "proj": "gate",
+   "expert": 0,
+   "kind": "patch_bitexact",
+   "ok": true
+  },
+  {
+   "layer": 23,
+   "proj": "up",
+   "expert": 0,
+   "kind": "base_bitexact",
+   "ok": true,
+   "max_abs_byte_diff": 0
+  },
+  {
+   "layer": 23,
+   "proj": "up",
+   "expert": 0,
+   "kind": "patch_bitexact",
+   "ok": true
+  },
+  {
+   "layer": 23,
+   "proj": "down",
+   "expert": 0,
+   "kind": "base_bitexact",
+   "ok": true,
+   "max_abs_byte_diff": 0
+  },
+  {
+   "layer": 23,
+   "proj": "down",
+   "expert": 0,
+   "kind": "patch_bitexact",
+   "ok": true
+  }
+ ],
+ "ok": true,
+ "cb_len": 576
+}

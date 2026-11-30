@@ -1,0 +1,132 @@
+{
+ "generated_at": "2026-11-23 09:41:47",
+ "experiment": "E-G8",
+ "stage": 0,
+ "status": "blocked",
+ "pause_reason": "阶段 0 Gate 无法开始：现有 fork 不支持 inkling2_loop；参考 logits 与协议工具均缺失",
+ "checks": [
+  {
+   "id": "C1",
+   "item": "协议指定官方仓库 thinking-machines-lab/Inkling-2-Mini",
+   "result": "HTTP 404"
+  },
+  {
+   "id": "C2",
+   "item": "实际官方仓库 thinkingmachines/Inkling-2-Mini",
+   "result": "HTTP 200",
+   "revision": "b85c3cfa615fc413cc9af3379f491b963f3b586a",
+   "modified": "2026-11-21T22:23:18Z",
+   "files": 14
+  },
+  {
+   "id": "C3",
+   "item": "官方 config.json",
+   "result": "model_type=inkling2_loop, architectures=[Inkling2LoopForConditionalGeneration], text_config.num_hidden_layers=24"
+  },
+  {
+   "id": "C4",
+   "item": "unsloth/Inkling-2-Mini-GGUF",
+   "result": "HTTP 200",
+   "revision": "45fd08764f2b0bf16b03a5483a80e5c7aaec8772",
+   "modified": "2026-11-22T04:22:49Z",
+   "files": 31
+  },
+  {
+   "id": "C5",
+   "item": "本仓 llama.cpp（tcmoe fork）HEAD",
+   "result": "5047748 @ 2026-10-30；src 中 'inkling' 命中 0"
+  },
+  {
+   "id": "C6",
+   "item": "本仓 llama-upstream HEAD",
+   "result": "18ab62a @ 2026-11-06；无 inkling2_loop"
+  },
+  {
+   "id": "C7",
+   "item": "主line 支持条件",
+   "result": "需 PR #32694（arch）+ PR #32704（循环遍 NVFP4 scale 修复）；否则困惑度 ~130 而非 7.65"
+  },
+  {
+   "id": "C8",
+   "item": "Unsloth 根布局运行条件",
+   "result": "需 Unsloth Desktop 或预编译 b12588-mix-c0c3de8"
+  },
+  {
+   "id": "C9",
+   "item": "协议工具存在性",
+   "result": "tools/compare_logits.py、audit_tensor_types.py、validate_release.py、eval/run_battery.py、paired_compare.py、tcq/build.py、record_build_state.py、probes/route_drift.py、loop_pass_profile.py 均不存在"
+  },
+  {
+   "id": "C10",
+   "item": "参考 logits /data/refs/inkling_unsloth_logits.json",
+   "result": "不存在；本机无 Unsloth 运行时"
+  },
+  {
+   "id": "C11",
+   "item": "磁盘余量",
+   "result": "1561.3 GB（要求 >=120 GB，通过）"
+  }
+ ],
+ "artifacts": {
+  "official_repo": {
+   "repo": "thinkingmachines/Inkling-2-Mini",
+   "revision": "b85c3cfa615fc413cc9af3379f491b963f3b586a"
+  },
+  "gguf_repo": {
+   "repo": "unsloth/Inkling-2-Mini-GGUF",
+   "revision": "45fd08764f2b0bf16b03a5483a80e5c7aaec8772",
+   "quants_gb": {
+    "UD-IQ1_S": 7.764,
+    "UD-IQ1_M": 8.024,
+    "UD-IQ2_XXS": 8.486,
+    "UD-Q2_K_XL": 9.139,
+    "UD-IQ3_XXS": 11.663,
+    "UD-Q3_K_XL": 13.632,
+    "UD-IQ4_XS": 15.734,
+    "UD-Q4_K_M": 16.611,
+    "UD-Q4_K_XL": 17.63,
+    "UD-Q8_K_XL": 22.867
+   },
+   "layouts": [
+    "root: Unsloth looped layout",
+    "Mainline_Support: inkling2_loop layout for mainline llama.cpp"
+   ]
+  },
+  "reference_logits": null
+ },
+ "blockers": [
+  {
+   "id": "B1",
+   "severity": "hard",
+   "desc": "fork 无 inkling2_loop / 循环层 / 相对偏置 / sigmoid 路由支持；协议阶段 0 需移植 2-4 天"
+  },
+  {
+   "id": "B2",
+   "severity": "hard",
+   "desc": "Gate B 需 Unsloth 参考 logits；本机无 Unsloth 运行时，参考文件不存在"
+  },
+  {
+   "id": "B3",
+   "severity": "medium",
+   "desc": "协议引用的 9 个工具脚本在仓库中均不存在，需映射或新写"
+  },
+  {
+   "id": "B4",
+   "severity": "low",
+   "desc": "官方仓库 id 与协议不符（已确认实际 id）"
+  },
+  {
+   "id": "B5",
+   "severity": "medium",
+   "desc": "参考态 UD-Q6_K 不存在；最近档为 UD-Q8_K_XL，需确认"
+  },
+  {
+   "id": "B6",
+   "severity": "low",
+   "desc": "重建源 BF16/NVFP4 二选一未定（无公开 BF16 GGUF）"
+  }
+ ],
+ "next_gate": "阶段 0：4k 加载 + logit 对齐 <=1e-3；未通过不得进入制品审计",
+ "downloads_attempted": [],
+ "notes": "按用户指令在首个阻塞点暂停；未下载任何 GGUF，未修改实验仓库。"
+}

@@ -1,0 +1,4 @@
+E:\CUDA11.8\train\llama-inkling\build-inkling\bin\Release\llama-server.exe -m E:\CUDA11.8\model\inkling2\Inkling-2-Mini-UD-Q2_K_XL.gguf --host 127.0.0.1 --port 18600 -c 8192 -np 1 -t 16 --no-webui -lv 2
+0.00.005.375 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.976.571 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.03.725.921 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)

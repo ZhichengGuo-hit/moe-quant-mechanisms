@@ -1,0 +1,55 @@
+{
+ "experiment": "E-G8c TCQ-C container (Inkling-2-Mini)",
+ "date": "2026-11-24",
+ "artifact": {
+  "path": "E:\\CUDA11.8\\train\\inkling2\\work\\tcqc.gguf",
+  "bytes": 28968555136,
+  "sha256": "59E66F78805F852A876B3B8B32894AA1F2C86778D1191FD7EB8713484B962F64",
+  "n_tensors": 1016,
+  "types": {"F32": 478, "Q8_0": 146, "Q4_K": 144, "TCMOE_Q2NL": 72, "I32": 72, "Q4_0": 72, "BF16": 32}
+ },
+ "build": {
+  "packer": "OPENSOURCE/code/tcmoe/pack_tcmoe.py --arch inkling2 --source-format gguf",
+  "source_reconstruction": "unsloth/Inkling-2-Mini-GGUF UD-Q8_K_XL (NVFP4/BF16 experts dequantized to F32, per-expert .scale folded)",
+  "skeleton": "UD-Q4_K_XL (non-expert tensors copied verbatim)",
+  "imatrix": "llama-imatrix on UD-Q8_K_XL, 3-domain corpus, 12,288 tokens, 392 tensors",
+  "routing_stats": "route_stats.py on UD-Q8_K_XL, 192 texts / 12,058 tokens / 48 slots, folded onto 24 physical layers",
+  "wall_seconds": 5092,
+  "started": "2026-11-24T10:23:29+08:00",
+  "finished": "2026-11-24T11:48:17+08:00"
+ },
+ "recipe": {
+  "base": "tcmoe_q2nl, group 128, 4-entry Lloyd-Max per (physical layer, projection), d = amax/1.5, 40 alternations, int8-rounded levels, 2.125 bpw on experts",
+  "patches": "top-64 of 128 experts per layer by global routing quality u_{l,e}; gate/up Q4_K (4.5 bpw), down Q4_0 (4.5 bpw, row width 1152 not divisible by 256)",
+  "effective_expert_bpw": 4.375,
+  "domains": ["global", "math", "code"],
+  "domain_masks_identical": true,
+  "note": "the argparse default produced three identical copies of the global mask; domain 0 (global) is the evaluated domain"
+ },
+ "verification": {
+  "result": "PASS",
+  "bitexact_checks": "30/30 (5 layers x 3 projections x {base expert0, first patched expert})",
+  "detail_file": "e_g8_tcqc_verify.json",
+  "load_smoke": "llama-cli generated coherent text; llama-server returned a coherent answer for domain global"
+ },
+ "domain_probe": {
+  "corpus": "100 calibration texts, 6,724 tokens",
+  "nll_base": 1.9092021,
+  "nll_domain0": 1.7985731,
+  "delta_mean": -0.1106291,
+  "delta_median": -0.0627439,
+  "delta_p05": -1.0882913,
+  "delta_p95": 0.7563512,
+  "delta_std": 0.6795554,
+  "frac_improved": 0.7338,
+  "switches": 100,
+  "switch_mismatch": 0,
+  "timings": {
+   "base": "2026-11-24T11:57:17.66 -> 12:14:42.25",
+   "domain0": "2026-11-24T12:14:42.25 -> 12:29:52.47",
+   "switch": "2026-11-24T12:29:52.48 -> 12:46:03.60"
+  },
+  "detail_file": "e_g8_domain_probe.json"
+ },
+ "conclusion": "B7 is resolved: a tcmoe_q2nl base with separate gate/up experts loads and runs on inkling2_loop, patches are applied on all 48 layer applications, the container is byte-exact against the packer, and enabling the patch domain lowers teacher-forcing NLL by 0.111 nats/token; 100 domain switches are bit-exact against the single-domain runs."
+}

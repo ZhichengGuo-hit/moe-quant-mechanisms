@@ -1,0 +1,24 @@
+E:\CUDA11.8\train\llama-inkling\build-inkling\bin\Release\llama-server.exe -m E:\CUDA11.8\model\inkling2\Inkling-2-Mini-UD-Q4_K_XL.gguf --host 127.0.0.1 --port 18610 -c 8192 -np 1 -t 16 --no-webui -lv 2
+0.00.005.358 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.960.461 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.04.265.431 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+Failed to process regex: '[^\r\n\p{L}\p{N}]?((?=[\p{L}\p{M}])([^a-z]))*((?=[\p{L}\p{M}])([^A-Z]))+(?:'[sS]|'[tT]|'[rR][eE]|'[vV][eE]|'[mM]|'[lL][lL]|'[dD])?|[^\r\n\p{L}\p{N}]?((?=[\p{L}\p{M}])([^a-z]))+((?=[\p{L}\p{M}])([^A-Z]))*(?:'[sS]|'[tT]|'[rR][eE]|'[vV][eE]|'[mM]|'[lL][lL]|'[dD])?|\p{N}{1,3}| ?[^\s\p{L}\p{N}]+[\r\n/]*|\s*[\r\n]+|\s+(?!\S)|\s+'
+Regex error: regex_error(error_stack): There was insufficient memory to determine whether the regular expression could match the specified character sequence.
+527.31.798.209 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 356.259 MiB)
+537.46.734.113 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 337.694 MiB)
+569.29.560.551 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 242.630 MiB)
+592.03.193.278 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 360.010 MiB)
+614.26.013.878 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 333.006 MiB)
+640.03.377.821 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 359.072 MiB)
+671.40.600.973 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 237.347 MiB)
+680.40.417.593 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 371.449 MiB)
+700.45.290.224 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 363.573 MiB)
+723.17.284.343 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 349.321 MiB)
+745.44.944.093 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 263.169 MiB)
+772.53.875.028 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 308.515 MiB)
+777.22.892.436 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 352.134 MiB)
+809.01.631.868 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 358.885 MiB)
+839.09.149.558 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 324.568 MiB)
+871.00.009.742 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 101.578 MiB)
+871.00.013.923 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 380.450 MiB)
+896.37.528.553 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 234.188 MiB)

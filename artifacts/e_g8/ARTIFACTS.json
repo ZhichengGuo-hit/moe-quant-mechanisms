@@ -1,0 +1,79 @@
+{
+  "note": "Large artifacts are NOT bundled. Paths are relative to the experiment root (E:\\CUDA11.8\\train). Use sizes + SHA256 to verify local copies before reproduction.",
+  "source_models": [
+    {
+      "file": "model/inkling2/Inkling-2-Mini-UD-Q2_K_XL.gguf",
+      "bytes": 9138716608,
+      "sha256": "b42841608ea380ddde5a3f1125081357128a3c71b80d006246de4e31292fc6c1",
+      "role": "Q2 baseline arm; artifact audit"
+    },
+    {
+      "file": "model/inkling2/Inkling-2-Mini-UD-Q4_K_XL.gguf",
+      "bytes": 17629760736,
+      "sha256": "e64276656f072e9b2197a61723667cbdb71da66a716ffd966e572c21088f3cd3",
+      "role": "Q4 baseline arm; non-expert skeleton; C1 copy source"
+    },
+    {
+      "file": "model/inkling2/Inkling-2-Mini-UD-Q8_K_XL.gguf",
+      "bytes": 22867452896,
+      "sha256": "2da51788d43a17e1f033bec420fa83ba9cb87ac1f0130dc9135a4d2ed2678b68",
+      "role": "F32 reconstruction reference; routing stats, imatrix, sensitivity reference"
+    }
+  ],
+  "derived_artifacts": [
+    {
+      "file": "inkling2/work/q4_copy.gguf",
+      "bytes": 17629760736,
+      "recorded_sha256": null,
+      "note": "copy-only container; C1 gate: logits bit-identical to UD-Q4"
+    },
+    {
+      "file": "inkling2/work/tcqc_base.gguf",
+      "bytes": 8329397504,
+      "recorded_sha256": null,
+      "note": "base-only TCMOE_Q2NL container (no patches), 24 layers x 3 projections"
+    },
+    {
+      "file": "inkling2/work/tcqc.gguf",
+      "bytes": 28968555136,
+      "recorded_sha256": "59e66f78805f852a876b3b8b32894aa1f2c86778d1191fd7eb8713484b962f64",
+      "note": "TCQ-C final: 2.125 bpw base + 64/128 Q4 patches; verified and pinned in results/e_g8_tcqc_bounds.json"
+    },
+    {
+      "file": "inkling2/e_g8_imatrix.gguf",
+      "bytes": 90752032,
+      "recorded_sha256": null,
+      "note": "imatrix from llama-imatrix, UD-Q8, 12,288 tokens, 392 tensors"
+    },
+    {
+      "file": "inkling2/work/e1_gpqa.moe",
+      "bytes": 145851956,
+      "recorded_sha256": null,
+      "note": "E-G8f routing dump (probs), 32 GPQA texts"
+    },
+    {
+      "file": "inkling2/work/e1_gpqa.moe.act",
+      "bytes": 2624611892,
+      "recorded_sha256": null,
+      "note": "E-G8f expert FFN input side file (~<dump>.act), build-inkling2 only"
+    },
+    {
+      "file": "inkling2/ref_logits.bin",
+      "bytes": 101633564,
+      "recorded_sha256": "287376c15db36bae8e53ee13680a2563fdd8f915eef6a1cc5984ed8ad447e9d7",
+      "note": "C1 reference logits; same hash for merged_logits.bin, q4_old/new/copy.bin"
+    },
+    {
+      "file": "inkling2/merged_logits.bin",
+      "bytes": 101633564,
+      "recorded_sha256": "287376c15db36bae8e53ee13680a2563fdd8f915eef6a1cc5984ed8ad447e9d7",
+      "note": "C1 new-build logits on UD-Q4"
+    }
+  ],
+  "environment": {
+    "os": "Windows 11",
+    "toolchain": "Visual Studio 2022 x64 Release",
+    "cmake_flags": ["GGML_CUDA=OFF", "GGML_NATIVE=OFF", "LLAMA_CURL=OFF"],
+    "cpu": "AVX2, 32 threads; two arms pinned to NUMA0/NUMA1 (16 threads each)"
+  }
+}

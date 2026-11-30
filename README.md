@@ -48,6 +48,25 @@ Low-bit quantization of Mixture-of-Experts models is supplied through two tracks
 
 统计功效口径：配对 McNemar + 1000 次序列级 bootstrap，GSM8K-200 的 MDE 为 **±5.6 pt**、HE-164 为 **±4.2–6.5 pt**。全文的「无差异」「平坦」都是**分辨率陈述，不是等价性主张**，唯一的 TOST 等价在 GSM8K-1319 上。
 
+## E-G8：Inkling-2-Mini 前瞻验证（2026-11，预注册）
+
+七家族之外的**预注册前瞻验证**：把 TCQ 的冻结配方（零调参）直接搬到当时新发布、未参与任何机制研究的 **Inkling-2-Mini**（24 层 × 128 专家，sigmoid 路由），检验机制图能否外推。协议与偏离登记见 [`docs/e_g8/`](docs/e_g8/)。
+
+三臂贪心评测（GSM8K-200 / HumanEval-164 / GPQA-100，cap 1024→2048→4096）：
+
+| 任务 | Q2（2.58 bpw） | Q4（5.17 bpw） | TCQ-C（≈4.38 bpw） |
+|---|---|---|---|
+| GSM8K | 191 | 193 | **197** |
+| HumanEval | 147 | 149 | 148 |
+| GPQA | 46 | 54 | 47 |
+| 合计 | 384 (82.8%) | 396 (85.3%) | 392 (84.5%) |
+
+配对检验（9 格 McNemar + Benjamini-Hochberg）：**无显著格**，最小 `q_BH = 0.2812`。即在该模型上 TCQ-C 与社区基线落在同一条饱和带内——与七家族的结论方向一致，但同样只是分辨率陈述。
+
+机制探针：域切换（100 段 / 6,724 token）ΔNLL = **−0.1106 nats/token**，100 次切换与单域纯跑**逐位相同**；专家敏感度（GPQA 32 题）敏感 top-16 中 **74.2%** 已在补丁内，top-64 Jaccard 0.547；容器逐位校验 **30/30**（5 层 × 3 投影 × 基座/补丁）。
+
+> 本节实验晚于 v7 稿件，未纳入论文正文；补丁、脚本、结果与大工件校验清单均在库内。
+
 ## TCQ：设计决策与机制依据
 
 | 设计决策 | 机制依据 | 验证 |
@@ -70,9 +89,12 @@ Low-bit quantization of Mixture-of-Experts models is supplied through two tracks
 | `code/route_consistency/` | 路由一致性复测 |
 | `code/nemotron_ext/` | Nemotron 外延实验（含 `route/`） |
 | `code/gptq_baseline/` | GPTQ 基线量化与评测 |
-| `docs/` | 五组实验的**预注册 PREREG** 与**执行记录 PROGRESS** |
-| `llamacpp/` | 上游与 TCQ 两套补丁 + `llama-tcmoe.{h,cpp}`、`tcmoe-verify` |
+| `code/e_g8/` | E-G8（Inkling-2-Mini）评测工具：打包校验、逐位验证、三臂评测、配对统计、路由/敏感度探针、巡检 |
+| `code/tcmoe/archs/` | 打包器的架构定义（`inkling2.py` 等），配合 `--arch` 使用 |
+| `docs/` | 各组实验的**预注册 PREREG** 与**执行记录 PROGRESS**（`docs/e_g8/` 另含 PROTOCOL 与偏离表 D1–D21） |
+| `llamacpp/` | 上游与 TCQ 两套补丁 + `llama-tcmoe.{h,cpp}`、`tcmoe-verify`；`llamacpp/inkling/` 为 Inkling 分支补丁 |
 | `results/` | 各模块原始结果，按 `results/<module>/results/` 组织 |
+| `artifacts/e_g8/` | E-G8 大工件清单（源模型/派生 GGUF 的字节数与 SHA256）与校验和 |
 | `REPRODUCIBILITY.md` | 复现信息：硬件、工具链、依赖版本、GGUF 制品清单、已知缺口 |
 | `requirements.txt` | L1（核验/分析）与 L3（INT4/路由）依赖及实测版本 |
 | `repro_check.ps1` | 环境自检：解释器、依赖、llama.cpp 补丁、结果表 |
@@ -118,11 +140,12 @@ git -C /path/to/llama.cpp apply llamacpp/llama.cpp-tcmoe.patch
 
 仓库根的 `code/` 对应原工作目录。文档中出现的不带前缀的脚本路径（如 `tcq_exp/e_f2_gsm8k.py`）**均相对于 `code/`**（实际位置 `code/tcq_exp/e_f2_gsm8k.py`）。
 
-各模块的原始结果（JSON / JSONL / CSV / SVG）随仓库提供，共 **161 个文件**，位于仓库根的 `results/`：
+各模块的原始结果（JSON / JSONL / CSV / SVG）随仓库提供，共 **193 个文件**，位于仓库根的 `results/`：
 
 | 目录 | 文件数 | 内容 |
 |---|---|---|
 | `results/tcq_exp/results/` | 152 | 组件阶梯、KLD、配对检验、码本拟合、换装代价、逐题输出、跨模型汇总 |
+| `results/e_g8/results/` | 32 | E-G8 三臂逐题 JSONL、配对统计、路由与敏感度探针、逐位校验、runner/server 日志 |
 | `results/nemotron_ext/results/` · `route/results/` | 4 | Nemotron 位宽曲线与路由统计 |
 | `results/reverse/results/` | 3 | 容器反解元数据与配对评测 |
 | `results/route_consistency/results/` | 2 | 逐层路由一致性 |

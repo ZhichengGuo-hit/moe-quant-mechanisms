@@ -1,0 +1,37 @@
+{
+  "generated_at": "2026-11-23 13:55:38",
+  "experiment": "E-G8",
+  "stage": 8,
+  "checks": [
+    {
+      "id": 1,
+      "status": "pass",
+      "detail": "Inkling-2-Mini-UD-Q2_K_XL.gguf: count 744/744, expert_bpw 2.5799 vs 2.5799"
+    },
+    {
+      "id": 2,
+      "status": "pass",
+      "detail": "4 json files checked"
+    },
+    {
+      "id": 3,
+      "status": "skip",
+      "detail": "e_g8_pairwise.json missing"
+    },
+    {
+      "id": 4,
+      "status": "skip",
+      "detail": "no KLD table in E-G8 results"
+    },
+    {
+      "id": 5,
+      "status": "skip",
+      "detail": "e_g8_build_state.json missing (TCQ-C build blocked: B7)"
+    },
+    {
+      "id": 6,
+      "status": "pass",
+      "detail": "dated row present"
+    }
+  ]
+}

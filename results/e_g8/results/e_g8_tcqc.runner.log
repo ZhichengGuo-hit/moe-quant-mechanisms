@@ -1,0 +1,178 @@
+
+=== watchdog 2026-11-27 09:23:11 restart arms=tcqc tasks=gsm8k:200,humaneval:164,gpqa:100 ===
+llama-server on 18700 exited, code=1
+
+=== watchdog 2026-11-27 09:26:34 restart arms=tcqc tasks=gsm8k:200,humaneval:164,gpqa:100 ===
+[09:26:41] tcqc/gsm8k: 200 items to run (port 18700)
+[09:27:27]   tcqc/gsm8k 1/200 gsm8k-0 pass=True acc=1.000 cap=1024 45.81s
+[09:27:57]   tcqc/gsm8k 2/200 gsm8k-1 pass=True acc=1.000 cap=1024 30.6s
+[09:31:14]   tcqc/gsm8k 3/200 gsm8k-2 pass=True acc=1.000 cap=1024 196.64s
+[09:46:39]   tcqc/gsm8k 10/200 gsm8k-9 pass=True acc=1.000 cap=1024 39.63s
+[10:25:49]   tcqc/gsm8k 20/200 gsm8k-19 pass=True acc=0.950 cap=1024 97.83s
+[10:37:50]   tcqc/gsm8k 30/200 gsm8k-29 pass=True acc=0.967 cap=1024 59.99s
+[10:50:18]   tcqc/gsm8k 40/200 gsm8k-39 pass=True acc=0.975 cap=1024 119.64s
+[11:24:17]   tcqc/gsm8k 50/200 gsm8k-49 pass=True acc=0.980 cap=1024 34.41s
+[11:33:48]   tcqc/gsm8k 60/200 gsm8k-59 pass=True acc=0.983 cap=1024 32.78s
+[11:47:57]   tcqc/gsm8k 70/200 gsm8k-69 pass=True acc=0.986 cap=1024 32.69s
+[12:00:27]   tcqc/gsm8k 80/200 gsm8k-79 pass=True acc=0.988 cap=1024 28.63s
+[12:58:19]   tcqc/gsm8k 90/200 gsm8k-89 pass=True acc=0.989 cap=1024 103.34s
+[13:10:58]   tcqc/gsm8k 100/200 gsm8k-99 pass=True acc=0.980 cap=1024 64.57s
+[13:20:31]   tcqc/gsm8k 110/200 gsm8k-109 pass=True acc=0.982 cap=1024 43.67s
+[14:17:52]   tcqc/gsm8k 120/200 gsm8k-119 pass=False acc=0.975 cap=4096 974.53s
+[14:48:54]   tcqc/gsm8k 130/200 gsm8k-129 pass=True acc=0.977 cap=1024 95.48s
+[15:17:50]   tcqc/gsm8k 140/200 gsm8k-139 pass=True acc=0.979 cap=1024 27.77s
+[15:48:00]   tcqc/gsm8k 150/200 gsm8k-149 pass=True acc=0.980 cap=1024 37.79s
+[16:29:58]   tcqc/gsm8k 160/200 gsm8k-159 pass=True acc=0.981 cap=1024 170.98s
+[16:58:27]   tcqc/gsm8k 170/200 gsm8k-169 pass=True acc=0.982 cap=1024 24.59s
+[17:08:18]   tcqc/gsm8k 180/200 gsm8k-179 pass=True acc=0.983 cap=1024 24.61s
+[18:25:03]   tcqc/gsm8k 190/200 gsm8k-189 pass=True acc=0.984 cap=1024 68.46s
+[18:32:29]   tcqc/gsm8k 200/200 gsm8k-199 pass=True acc=0.985 cap=1024 43.88s
+[18:32:29] tcqc/humaneval: 164 items to run (port 18700)
+[18:34:29]   tcqc/humaneval 1/164 HumanEval/0 pass=True acc=1.000 cap=1024 120.17s
+[18:37:07]   tcqc/humaneval 2/164 HumanEval/1 pass=True acc=1.000 cap=1024 158.15s
+[18:38:52]   tcqc/humaneval 3/164 HumanEval/2 pass=True acc=1.000 cap=1024 104.75s
+[18:48:25]   tcqc/humaneval 10/164 HumanEval/9 pass=True acc=1.000 cap=1024 72.66s
+[19:27:45]   tcqc/humaneval 20/164 HumanEval/19 pass=True acc=0.950 cap=1024 91.72s
+[20:03:27]   tcqc/humaneval 30/164 HumanEval/29 pass=True acc=0.933 cap=1024 37.43s
+[21:07:20]   tcqc/humaneval 40/164 HumanEval/39 pass=False acc=0.875 cap=4096 991.0s
+[21:50:20]   tcqc/humaneval 50/164 HumanEval/49 pass=True acc=0.880 cap=1024 57.15s
+[22:15:47]   tcqc/humaneval 60/164 HumanEval/59 pass=True acc=0.883 cap=1024 94.54s
+[22:34:02]   tcqc/humaneval 70/164 HumanEval/69 pass=True acc=0.900 cap=1024 86.26s
+[23:40:34]   tcqc/humaneval 80/164 HumanEval/79 pass=True acc=0.900 cap=1024 88.87s
+[00:04:37]   tcqc/humaneval 90/164 HumanEval/89 pass=True acc=0.911 cap=2048 207.0s
+[01:20:58]   tcqc/humaneval 100/164 HumanEval/99 pass=True acc=0.900 cap=2048 472.58s
+[01:41:36]   tcqc/humaneval 110/164 HumanEval/109 pass=True acc=0.909 cap=1024 88.87s
+[02:59:40]   tcqc/humaneval 120/164 HumanEval/119 pass=True acc=0.900 cap=1024 154.51s
+[03:47:18]   tcqc/humaneval 130/164 HumanEval/129 pass=True acc=0.908 cap=4096 464.68s
+[04:56:41]   tcqc/humaneval 140/164 HumanEval/139 pass=True acc=0.893 cap=1024 113.87s
+[05:54:13]   tcqc/humaneval 150/164 HumanEval/149 pass=True acc=0.893 cap=2048 199.45s
+[06:31:18]   tcqc/humaneval 160/164 HumanEval/159 pass=True acc=0.900 cap=1024 66.98s
+[07:09:30]   tcqc/humaneval 164/164 HumanEval/163 pass=True acc=0.902 cap=2048 395.63s
+[07:09:30] tcqc/gpqa: 100 items to run (port 18700)
+[07:12:07]   tcqc/gpqa 1/100 gpqa-000 pass=True acc=1.000 cap=1024 156.46s
+[07:38:21]   tcqc/gpqa 2/100 gpqa-001 pass=False acc=0.500 cap=4096 871.49s
+[07:58:43]   tcqc/gpqa 3/100 gpqa-003 pass=False acc=0.333 cap=4096 715.49s
+[10:17:04]   tcqc/gpqa 10/100 gpqa-017 pass=True acc=0.600 cap=4096 1003.64s
+[14:02:30]   tcqc/gpqa 20/100 gpqa-041 pass=False acc=0.500 cap=4096 721.99s
+[17:36:11]   tcqc/gpqa 30/100 gpqa-058 pass=True acc=0.533 cap=4096 845.82s
+[20:25:08]   tcqc/gpqa 40/100 gpqa-082 pass=True acc=0.550 cap=1024 153.28s
+[22:41:49]   tcqc/gpqa 50/100 gpqa-106 pass=False acc=0.520 cap=1024 157.49s
+[01:43:06]   tcqc/gpqa 60/100 gpqa-126 pass=True acc=0.533 cap=4096 774.73s
+[04:51:34]   tcqc/gpqa 70/100 gpqa-138 pass=False acc=0.486 cap=4096 1008.32s
+[07:40:32]   tcqc/gpqa 80/100 gpqa-150 pass=True acc=0.487 cap=1024 138.41s
+[10:24:05]   tcqc/gpqa 90/100 gpqa-167 pass=False acc=0.478 cap=1024 147.42s
+[13:45:56]   tcqc/gpqa 100/100 gpqa-196 pass=False acc=0.470 cap=4096 727.17s
+{
+  "tcqc": {
+    "gsm8k": {
+      "n": 200,
+      "acc": 0.985,
+      "se": 0.0086,
+      "n_pass": 197,
+      "truncated_final": 3,
+      "truncated_items": [
+        "gsm8k-87",
+        "gsm8k-119",
+        "gsm8k-186"
+      ],
+      "rerun_items": 19,
+      "mean_s": 114.7
+    },
+    "humaneval": {
+      "n": 164,
+      "acc": 0.9024,
+      "se": 0.0232,
+      "n_pass": 148,
+      "truncated_final": 11,
+      "truncated_items": [
+        "HumanEval/24",
+        "HumanEval/32",
+        "HumanEval/39",
+        "HumanEval/47",
+        "HumanEval/77",
+        "HumanEval/91",
+        "HumanEval/116",
+        "HumanEval/118",
+        "HumanEval/132",
+        "HumanEval/134",
+        "HumanEval/145"
+      ],
+      "rerun_items": 42,
+      "mean_s": 185.2
+    },
+    "gpqa": {
+      "n": 100,
+      "acc": 0.47,
+      "se": 0.0499,
+      "n_pass": 47,
+      "truncated_final": 63,
+      "truncated_items": [
+        "gpqa-001",
+        "gpqa-003",
+        "gpqa-007",
+        "gpqa-008",
+        "gpqa-010",
+        "gpqa-013",
+        "gpqa-017",
+        "gpqa-018",
+        "gpqa-027",
+        "gpqa-028",
+        "gpqa-030",
+        "gpqa-033",
+        "gpqa-041",
+        "gpqa-047",
+        "gpqa-052",
+        "gpqa-053",
+        "gpqa-055",
+        "gpqa-056",
+        "gpqa-057",
+        "gpqa-061",
+        "gpqa-063",
+        "gpqa-068",
+        "gpqa-078",
+        "gpqa-079",
+        "gpqa-080",
+        "gpqa-081",
+        "gpqa-089",
+        "gpqa-094",
+        "gpqa-097",
+        "gpqa-098",
+        "gpqa-099",
+        "gpqa-108",
+        "gpqa-113",
+        "gpqa-115",
+        "gpqa-117",
+        "gpqa-120",
+        "gpqa-126",
+        "gpqa-128",
+        "gpqa-130",
+        "gpqa-131",
+        "gpqa-132",
+        "gpqa-136",
+        "gpqa-138",
+        "gpqa-140",
+        "gpqa-142",
+        "gpqa-144",
+        "gpqa-146",
+        "gpqa-147",
+        "gpqa-149",
+        "gpqa-152",
+        "gpqa-157",
+        "gpqa-158",
+        "gpqa-161",
+        "gpqa-162",
+        "gpqa-166",
+        "gpqa-168",
+        "gpqa-174",
+        "gpqa-176",
+        "gpqa-180",
+        "gpqa-182",
+        "gpqa-189",
+        "gpqa-192",
+        "gpqa-196"
+      ],
+      "rerun_items": 81,
+      "mean_s": 644.3
+    }
+  }
+}

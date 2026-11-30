@@ -1,0 +1,68 @@
+{
+  "generated_at": "2026-11-23 11:10:00",
+  "experiment": "E-G8",
+  "stage": 0,
+  "status": "passed",
+  "route": "port inkling2_loop into the tcmoe fork (user decision, 2026-11-23)",
+  "base": {
+    "decision": "new upstream baseline instead of backporting inkling2 into fork@5047748",
+    "reason": "fork@5047748 lacks 6 required infra pieces (relative-position bias input, vocab padding, shortconv state store, log-scale positions, sitU MoE args, is_swa/is_recr arrays); backport cost >> re-applying our own patch",
+    "pr_32694_in_32704": true,
+    "pr_head": "42fd370cf9bc758f02f39d5cdfa15822f86f23a3",
+    "pr_head_date": "2026-11-21"
+  },
+  "merge": {
+    "tree": "E:/CUDA11.8/train/llama-inkling",
+    "method": "git worktree add --detach 42fd370 + git apply -3 llama.cpp-tcmoe.patch",
+    "patch_bytes": 167345,
+    "files_in_patch": 32,
+    "conflicts_resolved": 18,
+    "notable_resolutions": [
+      "GGML_OP_COUNT 100 -> 101 (upstream removed 2 ops, MUL_MAT_ID_MIXED adds 1)",
+      "build_moe_ffn: tcmoe two-pass mixed GEMM merged into upstream MoE-cache/build_experts structure; tcmoe bypasses moe_cache",
+      "llama_set_warmup dropped (removed upstream); tcmoe domain API kept",
+      "server prompt-cache structs/impl moved upstream to server-slot-sched.{h,cpp}; domain field re-ported there",
+      "llm_graph_params equality: arch field does not exist upstream, uses model + cparams.tcmoe_domain"
+    ],
+    "reference_tree": "E:/CUDA11.8/train/llama-inkling-ref (same commit, no tcmoe patch)"
+  },
+  "build": {
+    "generator": "Visual Studio 17 2022 x64",
+    "config": "Release",
+    "flags": { "GGML_CUDA": "OFF", "GGML_NATIVE": "OFF", "LLAMA_CURL": "OFF" },
+    "targets_built": ["llama-cli", "llama-quantize", "llama-server", "llama-route-dump", "llama-tcmoe-verify", "llama-perplexity"],
+    "bin_dir": "E:/CUDA11.8/train/llama-inkling/build-inkling/bin/Release",
+    "build_id": "b585-42fd370"
+  },
+  "smoke": {
+    "model": "E:/CUDA11.8/model/inkling2/Inkling-2-Mini-UD-Q2_K_XL.gguf",
+    "source": "unsloth/Inkling-2-Mini-GGUF rev 45fd0876, Mainline_Support layout",
+    "bytes": 9138716608,
+    "sha256": "B42841608EA380DDDE5A3F1125081357128A3C71B80D006246DE4E31292FC6C1",
+    "ctx": 4096,
+    "ngl": 0,
+    "threads": 16,
+    "ftype": "Q2_K - Medium",
+    "prompt_tokens_per_s": 20.0,
+    "gen_tokens_per_s": 3.8,
+    "output": "coherent English continuation; no crash, no NaN",
+    "result": "pass"
+  },
+  "gate_b": {
+    "requirement": "max|delta logit| <= 1e-3 after 48 layer applications",
+    "reference": "llama-inkling-ref build (pr32704 without tcmoe patch)",
+    "corpus": "E:/CUDA11.8/train/inkling2/smoke.txt (736 tokens)",
+    "args": "-c 256 --chunks 2 -ngl 0 -t 16",
+    "ppl_ref": 9.1265,
+    "ppl_merged": 9.1265,
+    "kld_max_vs_saved_logprobs": 0.000063,
+    "logits_file_sha256_ref": "84EF99253B464692AD8350C5A11211E65C97F0E399C85D3437E7464C931C1B36",
+    "logits_file_sha256_merged": "84EF99253B464692AD8350C5A11211E65C97F0E399C85D3437E7464C931C1B36",
+    "logits_identical": true,
+    "max_abs_logit_delta": 0.0,
+    "result": "pass",
+    "deviation": "D6: protocol asked for Unsloth runtime logits (/data/refs/inkling_unsloth_logits.json, absent). Substituted an independent upstream-PR build without the tcmoe patch; this isolates exactly the risk introduced by the port."
+  },
+  "next_gate": "stage 1 artifact audit (gguf-py metadata, no weights)",
+  "open_decisions": ["D2 reference tier (UD-Q6_K absent -> UD-Q8_K_XL?)", "D4 tcmoe rebuild source (dequant UD-Q8_K_XL vs official NVFP4)", "D5 tool mapping for the 9 protocol scripts"]
+}
