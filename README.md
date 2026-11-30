@@ -48,9 +48,9 @@ Low-bit quantization of Mixture-of-Experts models is supplied through two tracks
 
 统计功效口径：配对 McNemar + 1000 次序列级 bootstrap，GSM8K-200 的 MDE 为 **±5.6 pt**、HE-164 为 **±4.2–6.5 pt**。全文的「无差异」「平坦」都是**分辨率陈述，不是等价性主张**，唯一的 TOST 等价在 GSM8K-1319 上。
 
-## E-G8：Inkling-2-Mini 前瞻验证（2026-11，预注册）
+## E-G8：Inkling-2-Mini 前瞻验证（预注册，已纳入论文）
 
-七家族之外的**预注册前瞻验证**：把 TCQ 的冻结配方（零调参）直接搬到当时新发布、未参与任何机制研究的 **Inkling-2-Mini**（24 层 × 128 专家，sigmoid 路由），检验机制图能否外推。协议与偏离登记见 [`docs/e_g8/`](docs/e_g8/)。
+七家族之外的**预注册前瞻验证**：把 TCQ 的冻结配方（零调参）直接搬到当时新发布、未参与任何机制研究的 **Inkling-2-Mini**（24 层 × 128 专家，sigmoid 路由），检验机制图能否外推。协议与 21 项偏离登记见 [`docs/e_g8/`](docs/e_g8/)。
 
 三臂贪心评测（GSM8K-200 / HumanEval-164 / GPQA-100，cap 1024→2048→4096）：
 
@@ -65,7 +65,7 @@ Low-bit quantization of Mixture-of-Experts models is supplied through two tracks
 
 机制探针：域切换（100 段 / 6,724 token）ΔNLL = **−0.1106 nats/token**，100 次切换与单域纯跑**逐位相同**；专家敏感度（GPQA 32 题）敏感 top-16 中 **74.2%** 已在补丁内，top-64 Jaccard 0.547；容器逐位校验 **30/30**（5 层 × 3 投影 × 基座/补丁）。
 
-> 本节实验晚于 v7 稿件，未纳入论文正文；补丁、脚本、结果与大工件校验清单均在库内。
+> 本节已纳入论文正文；补丁、脚本、结果与大工件校验清单均在库内。
 
 ## TCQ：设计决策与机制依据
 
