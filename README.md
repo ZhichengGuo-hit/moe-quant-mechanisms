@@ -65,6 +65,16 @@ Low-bit quantization of Mixture-of-Experts models is supplied through two tracks
 
 机制探针：域切换（100 段 / 6,724 token）ΔNLL = **−0.1106 nats/token**，100 次切换与单域纯跑**逐位相同**；专家敏感度（GPQA 32 题）敏感 top-16 中 **74.2%** 已在补丁内，top-64 Jaccard 0.547；容器逐位校验 **30/30**（5 层 × 3 投影 × 基座/补丁）。
 
+### E-G8 之后的三条延伸（2026-11-29）
+
+| 线 | 问题 | 结论 |
+|---|---|---|
+| **E-PS** | pre-SINQ 预处理能否迁移到 stock GGUF 量化？ | **不能**（已关闭）。Q2 带 PPL +19.4%、Q4 带 +15.4%，随位宽减弱但不消失；组内 p99 κ̂ 显示「压尾」假说不成立 → 机制移植需要量化器家族匹配 |
+| **E-GQ** | OneComp GPTQ 能否在单卡 16 GB 上跑完？ | **阻塞**（无模型产出）。128×2048 / 8 层一组外推 ≈375 h；32×1024 / 96 组在 `device_map="auto"` 下因 meta tensor 崩溃 |
+| **E-G8g** | κ̂ 选择规则正向跑一遍，会改变码本选型吗？ | **不会**。72/72 决策全部落入 LM 灰带（0.213 ≤ ρ̂ < 0.275），0 条进 uniform 段，与 E-G8c 冻结配方完全一致；最近边界余量仅 0.0163 / 0.0235，规则在该模型上无区分力 |
+
+E-G8g 附带一个口径结论：Inkling-2-Mini 原生 NVFP4/MXFP8，`UD-Q8_K_XL` 的分层逐层镜像厂商原生分层，账本因此跑在模型原生离散权重分布的**精确表示**上——72 条中有 14 条 ρ̂ 恰为 0.250000，那是格点比值而非估计误差。
+
 > 本节已纳入论文正文；补丁、脚本、结果与大工件校验清单均在库内。
 
 ## TCQ：设计决策与机制依据
@@ -140,12 +150,12 @@ git -C /path/to/llama.cpp apply llamacpp/llama.cpp-tcmoe.patch
 
 仓库根的 `code/` 对应原工作目录。文档中出现的不带前缀的脚本路径（如 `tcq_exp/e_f2_gsm8k.py`）**均相对于 `code/`**（实际位置 `code/tcq_exp/e_f2_gsm8k.py`）。
 
-各模块的原始结果（JSON / JSONL / CSV / SVG）随仓库提供，共 **193 个文件**，位于仓库根的 `results/`：
+各模块的原始结果（JSON / JSONL / CSV / SVG）随仓库提供，共 **201 个文件**，位于仓库根的 `results/`：
 
 | 目录 | 文件数 | 内容 |
 |---|---|---|
 | `results/tcq_exp/results/` | 152 | 组件阶梯、KLD、配对检验、码本拟合、换装代价、逐题输出、跨模型汇总 |
-| `results/e_g8/results/` | 32 | E-G8 三臂逐题 JSONL、配对统计、路由与敏感度探针、逐位校验、runner/server 日志 |
+| `results/e_g8/results/` | 40 | E-G8 三臂逐题 JSONL、配对统计、路由与敏感度探针、逐位校验、runner/server 日志 |
 | `results/nemotron_ext/results/` · `route/results/` | 4 | Nemotron 位宽曲线与路由统计 |
 | `results/reverse/results/` | 3 | 容器反解元数据与配对评测 |
 | `results/route_consistency/results/` | 2 | 逐层路由一致性 |

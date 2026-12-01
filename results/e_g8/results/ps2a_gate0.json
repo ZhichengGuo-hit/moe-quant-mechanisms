@@ -1,0 +1,9 @@
+{
+ "baseline_ppl": 9.784465789794922,
+ "cond_ppl": 5265830.5,
+ "delta": 5265820.71553421,
+ "n_tokens": 512,
+ "gate0_threshold": 0.5,
+ "gate0_pass": false,
+ "elapsed_s": 1153.2
+}

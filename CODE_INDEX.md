@@ -134,11 +134,18 @@
 | `gptq_baseline/quantize_gptq.py` | 2.5 | E-GPTQ 量化脚本（在具备 gptqmodel 的环境运行）。 |
 | `e_g8/audit_tensor_types.py` | 13.5 | E-G8 stage 1: artifact audit (metadata + tensor type table, no weights). |
 | `e_g8/e1_sens.py` | 12.6 | E1 式单专家敏感度矩阵（GPQA 域），并与 top-64 补丁集合比较。 |
+| `e_g8/gq1_run.py` | 1.5 | E-GQ1: OneComp GPTQ(wbits=4, groupsize=128) on Qwen3.6-35B-A3B. |
+| `e_g8/gq2_run.py` | 1.5 | E-GQ2: OneComp GPTQ(wbits=3, groupsize=128) on Qwen3.6-35B-A3B. |
 | `e_g8/loop_pass_profile.py` | 6.1 | E-G8 stage 5.2: loop-pass error profile. |
 | `e_g8/paired_compare.py` | 5.3 | E-G8 stage 4: paired comparison (McNemar exact + paired bootstrap + MDE). |
+| `e_g8/ps1_type_table.py` | 1.5 | Export the per-tensor type table of UD-Q2 for PS-1 attribution isolation (D-PS7). |
+| `e_g8/ps_kappa.py` | 3.8 | E-PS kappa probe (D-PS9): median-to-quantile ratio, within-group p99, before/after pre-SINQ. |
+| `e_g8/ps_qwen36.py` | 9.6 | Pre-SINQ adaptation for Qwen3.5-MoE (Qwen3.6-35B-A3B), MoE-only stage. |
+| `e_g8/ps_rowcond.py` | 3.0 | PS-2A: per-row RMS conditioning (row-only, not function-preserving). Gate 0' checks fp-model PPL. |
 | `e_g8/route_drift.py` | 12.2 | E-G8 stage 5.1: routing drift under a sigmoid router (ref = UD-Q8_K_XL, quant = UD-Q2_K_XL). |
 | `e_g8/route_stats.py` | 3.5 | E-G8 stage 3 helper: routing-quality ranking for the expert patches. |
 | `e_g8/run_battery.py` | 17.8 | E-G8 stage 2/4 launcher: GSM8K-200 / HumanEval-164 / GPQA-100. |
+| `e_g8/select_rule.py` | 7.4 | E-G8g: forward-run the §5.2 codebook selection rule on Inkling-2 weights. |
 | `e_g8/tcqc_bounds.py` | 4.0 | E-G8: freeze TCQ-C artifact facts — exact file bytes, SHA256, active bound sets. |
 | `e_g8/validate_release.py` | 7.2 | E-G8 stage 8: pre-registered release validations (PROTOCOL.md section 8). |
 | `e_g8/verify_tcqc.py` | 6.5 | E-G8 stage 3: container integrity / bit-exact round-trip check for the TCQ-C gguf. |

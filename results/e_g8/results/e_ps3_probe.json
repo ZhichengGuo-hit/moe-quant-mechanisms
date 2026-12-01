@@ -1,0 +1,39 @@
+{
+ "probe": "smoke.txt, 711 tokens, ctx 256, CPU 16 threads",
+ "arms": {
+  "ps0_q2": {
+   "ppl": 11.939,
+   "gib": 11.733,
+   "role": "original weights, small imatrix, UD-Q2 type table"
+  },
+  "ps1_q2": {
+   "ppl": 14.2542,
+   "gib": 11.447,
+   "role": "pre-SINQ, same imatrix and type table"
+  },
+  "ps0_q4": {
+   "ppl": 10.9297,
+   "gib": 23.771,
+   "role": "original weights, Q4 budget table"
+  },
+  "ps3_q4": {
+   "ppl": 12.6118,
+   "gib": 23.262,
+   "role": "pre-SINQ, Q4 budget table"
+  },
+  "ud_q2": {
+   "ppl": 11.8765,
+   "gib": 11.447,
+   "role": "official"
+  }
+ },
+ "regress_q2": {
+  "abs": 2.3152,
+  "pct": 19.39
+ },
+ "regress_q4": {
+  "abs": 1.6821,
+  "pct": 15.39
+ },
+ "conclusion": "pre-SINQ regression persists at Q4 budget but shrinks (19.4% -> 15.4%)"
+}

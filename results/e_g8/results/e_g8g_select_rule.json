@@ -1,0 +1,1336 @@
+{
+ "experiment": "E-G8g",
+ "model": "E:\\CUDA11.8\\model\\inkling2\\Inkling-2-Mini-UD-Q8_K_XL.gguf",
+ "estimator": "median(|W|)/quantile(|W|,0.99), pooled over the whole stored tensor",
+ "granularity": "one decision per (physical layer, projection) storage tensor; all 128 experts pooled",
+ "scale": "native discrete weights: vendor-native NVFP4 for blk 0-19 and MXFP8 for blk 20-23, held losslessly in the published tier (NVFP4 bit-exact; MXFP8 in BF16)",
+ "source_types": {
+  "note": "the published tier reproduces the vendor's native precision layout layer by layer: blk 0-19 NVFP4, blk 20-23 MXFP8 (stored as BF16, lossless); per-row src_type records the container type",
+  "counts": {
+   "NVFP4": 60,
+   "BF16": 12
+  }
+ },
+ "kappa_hat_note": "same estimator form as the \u00a75.2 kappa (median/quantile of |W|); with p=0.99 and tensor pooling the ledger value equals rho_hat",
+ "bands": {
+  "lt_0.1505": {
+   "decision": "LM",
+   "r": ">=5"
+  },
+  "0.1505_0.213": {
+   "decision": "LM",
+   "r": "[2,5)"
+  },
+  "0.213_0.275": {
+   "decision": "LM",
+   "r": "[1.5,2) grey"
+  },
+  "ge_0.275": {
+   "decision": "uniform",
+   "r": "<1.2"
+  }
+ },
+ "n_tensors": 72,
+ "n_lm": 72,
+ "n_uniform": 0,
+ "elapsed_s": 1446.0,
+ "rows": [
+  {
+   "layer": 0,
+   "proj": "gate",
+   "tensor": "blk.0.ffn_gate_up_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.249013,
+   "kappa_hat": 0.249013,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.230769,
+    "median": 0.25,
+    "max": 0.272727
+   }
+  },
+  {
+   "layer": 0,
+   "proj": "up",
+   "tensor": "blk.0.ffn_gate_up_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.249604,
+   "kappa_hat": 0.249604,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.230769,
+    "median": 0.25,
+    "max": 0.272727
+   }
+  },
+  {
+   "layer": 0,
+   "proj": "down",
+   "tensor": "blk.0.ffn_down_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.250879,
+   "kappa_hat": 0.250879,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.230769,
+    "median": 0.25,
+    "max": 0.272727
+   }
+  },
+  {
+   "layer": 1,
+   "proj": "gate",
+   "tensor": "blk.1.ffn_gate_up_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.248764,
+   "kappa_hat": 0.248764,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.230769,
+    "median": 0.25,
+    "max": 0.270833
+   }
+  },
+  {
+   "layer": 1,
+   "proj": "up",
+   "tensor": "blk.1.ffn_gate_up_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.249193,
+   "kappa_hat": 0.249193,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.230769,
+    "median": 0.25,
+    "max": 0.272727
+   }
+  },
+  {
+   "layer": 1,
+   "proj": "down",
+   "tensor": "blk.1.ffn_down_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.250138,
+   "kappa_hat": 0.250138,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.233333,
+    "median": 0.25,
+    "max": 0.272727
+   }
+  },
+  {
+   "layer": 2,
+   "proj": "gate",
+   "tensor": "blk.2.ffn_gate_up_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.245794,
+   "kappa_hat": 0.245794,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.230769,
+    "median": 0.25,
+    "max": 0.261905
+   }
+  },
+  {
+   "layer": 2,
+   "proj": "up",
+   "tensor": "blk.2.ffn_gate_up_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.245877,
+   "kappa_hat": 0.245877,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.230769,
+    "median": 0.25,
+    "max": 0.270833
+   }
+  },
+  {
+   "layer": 2,
+   "proj": "down",
+   "tensor": "blk.2.ffn_down_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.250703,
+   "kappa_hat": 0.250703,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.230769,
+    "median": 0.25,
+    "max": 0.272727
+   }
+  },
+  {
+   "layer": 3,
+   "proj": "gate",
+   "tensor": "blk.3.ffn_gate_up_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.247461,
+   "kappa_hat": 0.247461,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.229167,
+    "median": 0.25,
+    "max": 0.259259
+   }
+  },
+  {
+   "layer": 3,
+   "proj": "up",
+   "tensor": "blk.3.ffn_gate_up_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.247701,
+   "kappa_hat": 0.247701,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.230769,
+    "median": 0.25,
+    "max": 0.259259
+   }
+  },
+  {
+   "layer": 3,
+   "proj": "down",
+   "tensor": "blk.3.ffn_down_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.25035,
+   "kappa_hat": 0.25035,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.230769,
+    "median": 0.25,
+    "max": 0.272727
+   }
+  },
+  {
+   "layer": 4,
+   "proj": "gate",
+   "tensor": "blk.4.ffn_gate_up_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.246971,
+   "kappa_hat": 0.246971,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.230769,
+    "median": 0.25,
+    "max": 0.261905
+   }
+  },
+  {
+   "layer": 4,
+   "proj": "up",
+   "tensor": "blk.4.ffn_gate_up_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.246986,
+   "kappa_hat": 0.246986,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.230769,
+    "median": 0.25,
+    "max": 0.266667
+   }
+  },
+  {
+   "layer": 4,
+   "proj": "down",
+   "tensor": "blk.4.ffn_down_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.250454,
+   "kappa_hat": 0.250454,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.230769,
+    "median": 0.25,
+    "max": 0.272727
+   }
+  },
+  {
+   "layer": 5,
+   "proj": "gate",
+   "tensor": "blk.5.ffn_gate_up_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.247886,
+   "kappa_hat": 0.247886,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.230769,
+    "median": 0.25,
+    "max": 0.272727
+   }
+  },
+  {
+   "layer": 5,
+   "proj": "up",
+   "tensor": "blk.5.ffn_gate_up_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.248166,
+   "kappa_hat": 0.248166,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.230769,
+    "median": 0.25,
+    "max": 0.272727
+   }
+  },
+  {
+   "layer": 5,
+   "proj": "down",
+   "tensor": "blk.5.ffn_down_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.249736,
+   "kappa_hat": 0.249736,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.222222,
+    "median": 0.25,
+    "max": 0.272727
+   }
+  },
+  {
+   "layer": 6,
+   "proj": "gate",
+   "tensor": "blk.6.ffn_gate_up_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.250081,
+   "kappa_hat": 0.250081,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.230769,
+    "median": 0.25,
+    "max": 0.272727
+   }
+  },
+  {
+   "layer": 6,
+   "proj": "up",
+   "tensor": "blk.6.ffn_gate_up_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.250081,
+   "kappa_hat": 0.250081,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.230769,
+    "median": 0.25,
+    "max": 0.272727
+   }
+  },
+  {
+   "layer": 6,
+   "proj": "down",
+   "tensor": "blk.6.ffn_down_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.249822,
+   "kappa_hat": 0.249822,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.229167,
+    "median": 0.25,
+    "max": 0.272727
+   }
+  },
+  {
+   "layer": 7,
+   "proj": "gate",
+   "tensor": "blk.7.ffn_gate_up_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.249853,
+   "kappa_hat": 0.249853,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.230769,
+    "median": 0.25,
+    "max": 0.272727
+   }
+  },
+  {
+   "layer": 7,
+   "proj": "up",
+   "tensor": "blk.7.ffn_gate_up_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.249769,
+   "kappa_hat": 0.249769,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.230769,
+    "median": 0.25,
+    "max": 0.272727
+   }
+  },
+  {
+   "layer": 7,
+   "proj": "down",
+   "tensor": "blk.7.ffn_down_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.250933,
+   "kappa_hat": 0.250933,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.230769,
+    "median": 0.25,
+    "max": 0.270833
+   }
+  },
+  {
+   "layer": 8,
+   "proj": "gate",
+   "tensor": "blk.8.ffn_gate_up_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.248755,
+   "kappa_hat": 0.248755,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.230769,
+    "median": 0.25,
+    "max": 0.272727
+   }
+  },
+  {
+   "layer": 8,
+   "proj": "up",
+   "tensor": "blk.8.ffn_gate_up_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.248729,
+   "kappa_hat": 0.248729,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.230769,
+    "median": 0.25,
+    "max": 0.272727
+   }
+  },
+  {
+   "layer": 8,
+   "proj": "down",
+   "tensor": "blk.8.ffn_down_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.251113,
+   "kappa_hat": 0.251113,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.238095,
+    "median": 0.25,
+    "max": 0.272727
+   }
+  },
+  {
+   "layer": 9,
+   "proj": "gate",
+   "tensor": "blk.9.ffn_gate_up_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.249837,
+   "kappa_hat": 0.249837,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.230769,
+    "median": 0.25,
+    "max": 0.272727
+   }
+  },
+  {
+   "layer": 9,
+   "proj": "up",
+   "tensor": "blk.9.ffn_gate_up_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.249564,
+   "kappa_hat": 0.249564,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.230769,
+    "median": 0.25,
+    "max": 0.272727
+   }
+  },
+  {
+   "layer": 9,
+   "proj": "down",
+   "tensor": "blk.9.ffn_down_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.250625,
+   "kappa_hat": 0.250625,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.230769,
+    "median": 0.25,
+    "max": 0.272727
+   }
+  },
+  {
+   "layer": 10,
+   "proj": "gate",
+   "tensor": "blk.10.ffn_gate_up_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.249144,
+   "kappa_hat": 0.249144,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.230769,
+    "median": 0.25,
+    "max": 0.272727
+   }
+  },
+  {
+   "layer": 10,
+   "proj": "up",
+   "tensor": "blk.10.ffn_gate_up_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.249285,
+   "kappa_hat": 0.249285,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.230769,
+    "median": 0.25,
+    "max": 0.272727
+   }
+  },
+  {
+   "layer": 10,
+   "proj": "down",
+   "tensor": "blk.10.ffn_down_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.248142,
+   "kappa_hat": 0.248142,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.227273,
+    "median": 0.25,
+    "max": 0.270833
+   }
+  },
+  {
+   "layer": 11,
+   "proj": "gate",
+   "tensor": "blk.11.ffn_gate_up_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.249938,
+   "kappa_hat": 0.249938,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.230769,
+    "median": 0.25,
+    "max": 0.272727
+   }
+  },
+  {
+   "layer": 11,
+   "proj": "up",
+   "tensor": "blk.11.ffn_gate_up_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.249938,
+   "kappa_hat": 0.249938,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.230769,
+    "median": 0.25,
+    "max": 0.272727
+   }
+  },
+  {
+   "layer": 11,
+   "proj": "down",
+   "tensor": "blk.11.ffn_down_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.245093,
+   "kappa_hat": 0.245093,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.204545,
+    "median": 0.25,
+    "max": 0.272727
+   }
+  },
+  {
+   "layer": 12,
+   "proj": "gate",
+   "tensor": "blk.12.ffn_gate_up_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.25,
+   "kappa_hat": 0.25,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.230769,
+    "median": 0.25,
+    "max": 0.272727
+   }
+  },
+  {
+   "layer": 12,
+   "proj": "up",
+   "tensor": "blk.12.ffn_gate_up_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.25,
+   "kappa_hat": 0.25,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.230769,
+    "median": 0.25,
+    "max": 0.272727
+   }
+  },
+  {
+   "layer": 12,
+   "proj": "down",
+   "tensor": "blk.12.ffn_down_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.248489,
+   "kappa_hat": 0.248489,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.225,
+    "median": 0.25,
+    "max": 0.272727
+   }
+  },
+  {
+   "layer": 13,
+   "proj": "gate",
+   "tensor": "blk.13.ffn_gate_up_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.250205,
+   "kappa_hat": 0.250205,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.238095,
+    "median": 0.25,
+    "max": 0.266667
+   }
+  },
+  {
+   "layer": 13,
+   "proj": "up",
+   "tensor": "blk.13.ffn_gate_up_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.250205,
+   "kappa_hat": 0.250205,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.238095,
+    "median": 0.25,
+    "max": 0.266667
+   }
+  },
+  {
+   "layer": 13,
+   "proj": "down",
+   "tensor": "blk.13.ffn_down_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.248718,
+   "kappa_hat": 0.248718,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.227273,
+    "median": 0.25,
+    "max": 0.272727
+   }
+  },
+  {
+   "layer": 14,
+   "proj": "gate",
+   "tensor": "blk.14.ffn_gate_up_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.250494,
+   "kappa_hat": 0.250494,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.230769,
+    "median": 0.25,
+    "max": 0.272727
+   }
+  },
+  {
+   "layer": 14,
+   "proj": "up",
+   "tensor": "blk.14.ffn_gate_up_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.250494,
+   "kappa_hat": 0.250494,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.230769,
+    "median": 0.25,
+    "max": 0.272727
+   }
+  },
+  {
+   "layer": 14,
+   "proj": "down",
+   "tensor": "blk.14.ffn_down_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.244668,
+   "kappa_hat": 0.244668,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.222222,
+    "median": 0.25,
+    "max": 0.266667
+   }
+  },
+  {
+   "layer": 15,
+   "proj": "gate",
+   "tensor": "blk.15.ffn_gate_up_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.250089,
+   "kappa_hat": 0.250089,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.230769,
+    "median": 0.25,
+    "max": 0.272727
+   }
+  },
+  {
+   "layer": 15,
+   "proj": "up",
+   "tensor": "blk.15.ffn_gate_up_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.25012,
+   "kappa_hat": 0.25012,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.230769,
+    "median": 0.25,
+    "max": 0.272727
+   }
+  },
+  {
+   "layer": 15,
+   "proj": "down",
+   "tensor": "blk.15.ffn_down_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.241842,
+   "kappa_hat": 0.241842,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.204545,
+    "median": 0.244444,
+    "max": 0.270833
+   }
+  },
+  {
+   "layer": 16,
+   "proj": "gate",
+   "tensor": "blk.16.ffn_gate_up_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.246937,
+   "kappa_hat": 0.246937,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.230769,
+    "median": 0.25,
+    "max": 0.270833
+   }
+  },
+  {
+   "layer": 16,
+   "proj": "up",
+   "tensor": "blk.16.ffn_gate_up_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.247808,
+   "kappa_hat": 0.247808,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.233333,
+    "median": 0.25,
+    "max": 0.270833
+   }
+  },
+  {
+   "layer": 16,
+   "proj": "down",
+   "tensor": "blk.16.ffn_down_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.23549,
+   "kappa_hat": 0.23549,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.1875,
+    "median": 0.238095,
+    "max": 0.25
+   }
+  },
+  {
+   "layer": 17,
+   "proj": "gate",
+   "tensor": "blk.17.ffn_gate_up_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.247817,
+   "kappa_hat": 0.247817,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.203704,
+    "median": 0.25,
+    "max": 0.270833
+   }
+  },
+  {
+   "layer": 17,
+   "proj": "up",
+   "tensor": "blk.17.ffn_gate_up_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.248507,
+   "kappa_hat": 0.248507,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.227273,
+    "median": 0.25,
+    "max": 0.270833
+   }
+  },
+  {
+   "layer": 17,
+   "proj": "down",
+   "tensor": "blk.17.ffn_down_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.229253,
+   "kappa_hat": 0.229253,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.178571,
+    "median": 0.230769,
+    "max": 0.25641
+   }
+  },
+  {
+   "layer": 18,
+   "proj": "gate",
+   "tensor": "blk.18.ffn_gate_up_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.25096,
+   "kappa_hat": 0.25096,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.238095,
+    "median": 0.25,
+    "max": 0.277778
+   }
+  },
+  {
+   "layer": 18,
+   "proj": "up",
+   "tensor": "blk.18.ffn_gate_up_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.250917,
+   "kappa_hat": 0.250917,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.238095,
+    "median": 0.25,
+    "max": 0.272727
+   }
+  },
+  {
+   "layer": 18,
+   "proj": "down",
+   "tensor": "blk.18.ffn_down_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.2495,
+   "kappa_hat": 0.2495,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.222222,
+    "median": 0.25,
+    "max": 0.272727
+   }
+  },
+  {
+   "layer": 19,
+   "proj": "gate",
+   "tensor": "blk.19.ffn_gate_up_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.251512,
+   "kappa_hat": 0.251512,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.238095,
+    "median": 0.25,
+    "max": 0.272727
+   }
+  },
+  {
+   "layer": 19,
+   "proj": "up",
+   "tensor": "blk.19.ffn_gate_up_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.25146,
+   "kappa_hat": 0.25146,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.238095,
+    "median": 0.25,
+    "max": 0.272727
+   }
+  },
+  {
+   "layer": 19,
+   "proj": "down",
+   "tensor": "blk.19.ffn_down_exps.weight",
+   "src_type": "NVFP4",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.249565,
+   "kappa_hat": 0.249565,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.229167,
+    "median": 0.25,
+    "max": 0.272727
+   }
+  },
+  {
+   "layer": 20,
+   "proj": "gate",
+   "tensor": "blk.20.ffn_gate_up_exps.weight",
+   "src_type": "BF16",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.25,
+   "kappa_hat": 0.25,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.25,
+    "median": 0.25,
+    "max": 0.25
+   }
+  },
+  {
+   "layer": 20,
+   "proj": "up",
+   "tensor": "blk.20.ffn_gate_up_exps.weight",
+   "src_type": "BF16",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.25,
+   "kappa_hat": 0.25,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.25,
+    "median": 0.25,
+    "max": 0.25
+   }
+  },
+  {
+   "layer": 20,
+   "proj": "down",
+   "tensor": "blk.20.ffn_down_exps.weight",
+   "src_type": "BF16",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.25,
+   "kappa_hat": 0.25,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.25,
+    "median": 0.25,
+    "max": 0.25
+   }
+  },
+  {
+   "layer": 21,
+   "proj": "gate",
+   "tensor": "blk.21.ffn_gate_up_exps.weight",
+   "src_type": "BF16",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.25,
+   "kappa_hat": 0.25,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.25,
+    "median": 0.25,
+    "max": 0.25
+   }
+  },
+  {
+   "layer": 21,
+   "proj": "up",
+   "tensor": "blk.21.ffn_gate_up_exps.weight",
+   "src_type": "BF16",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.25,
+   "kappa_hat": 0.25,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.25,
+    "median": 0.25,
+    "max": 0.25
+   }
+  },
+  {
+   "layer": 21,
+   "proj": "down",
+   "tensor": "blk.21.ffn_down_exps.weight",
+   "src_type": "BF16",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.25,
+   "kappa_hat": 0.25,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.25,
+    "median": 0.25,
+    "max": 0.25
+   }
+  },
+  {
+   "layer": 22,
+   "proj": "gate",
+   "tensor": "blk.22.ffn_gate_up_exps.weight",
+   "src_type": "BF16",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.25,
+   "kappa_hat": 0.25,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.25,
+    "median": 0.25,
+    "max": 0.25
+   }
+  },
+  {
+   "layer": 22,
+   "proj": "up",
+   "tensor": "blk.22.ffn_gate_up_exps.weight",
+   "src_type": "BF16",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.25,
+   "kappa_hat": 0.25,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.25,
+    "median": 0.25,
+    "max": 0.25
+   }
+  },
+  {
+   "layer": 22,
+   "proj": "down",
+   "tensor": "blk.22.ffn_down_exps.weight",
+   "src_type": "BF16",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.25,
+   "kappa_hat": 0.25,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.25,
+    "median": 0.25,
+    "max": 0.25
+   }
+  },
+  {
+   "layer": 23,
+   "proj": "gate",
+   "tensor": "blk.23.ffn_gate_up_exps.weight",
+   "src_type": "BF16",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.25,
+   "kappa_hat": 0.25,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.25,
+    "median": 0.25,
+    "max": 0.25
+   }
+  },
+  {
+   "layer": 23,
+   "proj": "up",
+   "tensor": "blk.23.ffn_gate_up_exps.weight",
+   "src_type": "BF16",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.25,
+   "kappa_hat": 0.25,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.25,
+    "median": 0.25,
+    "max": 0.25
+   }
+  },
+  {
+   "layer": 23,
+   "proj": "down",
+   "tensor": "blk.23.ffn_down_exps.weight",
+   "src_type": "BF16",
+   "n_expert": 128,
+   "n_elem": 339738624,
+   "rho_hat": 0.25,
+   "kappa_hat": 0.25,
+   "r_band": "r in [1.5,2)",
+   "decision": "LM",
+   "reason": "grey band, default LM",
+   "per_expert_rho": {
+    "min": 0.204545,
+    "median": 0.25,
+    "max": 0.25
+   }
+  }
+ ],
+ "lattice_note": "the vendor trains and ships this model natively at NVFP4/MXFP8 (20 NVFP4 + 4 MXFP8 layers, no conversion loss from quantization), so no higher-precision parent exists and any BF16 re-export is a lossless upcast of the same grid. rho_hat is therefore measured on an exact representation of the model's native discrete weight distribution. Because the grid is coarse (NVFP4: 12 magnitudes x e4m3 block scale), rho_hat takes lattice ratios and 14 of 72 tensors land exactly on 0.250000: a property of the native weights, not measurement noise. All 72 tensors sit inside the grey band (0.213, 0.275)."
+}

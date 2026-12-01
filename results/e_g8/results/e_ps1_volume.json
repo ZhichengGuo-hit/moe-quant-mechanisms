@@ -1,0 +1,10 @@
+{
+ "file": "E:\\CUDA11.8\\train\\ps_exp\\work\\ps1_q2.gguf",
+ "bytes": 12290627840,
+ "gib": 11.447,
+ "target_gib": 11.45,
+ "tol_gib": 0.3,
+ "pass": true,
+ "ud_q2_bytes": 12290628576,
+ "delta_bytes_vs_ud": -736
+}
